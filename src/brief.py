@@ -1,0 +1,129 @@
+"""Render a reproducible Markdown and HTML brief from one dataset."""
+
+from html import escape
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+from .data_source import FEEDS, PRO_BASE, PUBLIC_BASE, PRO_URL, source_urls
+from .rules import LIMITS, RULES, evaluate
+
+CREDIT = "Data by CoinGecko API"
+CREDIT_URL = "https://www.coingecko.com/en/api/"
+POOL_URL = "https://www.geckoterminal.com/solana/pools/"
+STYLE = """
+:root{color-scheme:dark;--bg:#101820;--surface:#192630;--text:#edfaf7;--muted:#b6c8d0;--accent:#80e4bd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,sans-serif}
+main{width:min(100% - 2rem,62rem);margin:3rem auto}header{border-bottom:1px solid #3d515d;padding-bottom:1.2rem}
+h1{font-size:clamp(2.5rem,8vw,4.5rem);letter-spacing:-.06em;margin:0;line-height:1.1}
+h2{margin:1.75rem 0 .5rem}p{margin:.5rem 0}.muted{color:var(--muted)}a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.panel,details{background:var(--surface);border-radius:.65rem;padding:.85rem 1rem;margin:.6rem 0}
+summary{cursor:pointer;overflow-wrap:anywhere}li{margin:.25rem 0}.drop{color:#ffb8a2}
+.pass{color:var(--accent)}.address{overflow-wrap:anywhere;font-family:monospace}
+"""
+
+
+def shell(body):
+    return ('<!doctype html>\n<html lang="en"><meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+            f'<title>PoolScout · Solana pool screening brief</title><style>{STYLE}</style>\n'
+            f'<main>{body}</main>\n</html>\n')
+
+
+def render(dataset):
+    as_of = dataset.as_of.isoformat()
+    day = dataset.as_of.date().isoformat()
+    verdicts = sorted(
+        (evaluate(row, dataset.as_of) for row in dataset.pools),
+        key=lambda item: (
+            item.failed_count, item.reserve is None,
+            item.reserve.copy_negate() if item.reserve is not None else 0,
+            item.address,
+        ),
+    )
+    watchlist = [item for item in verdicts if item.watchlist]
+    pending = [item for item in verdicts if item.pending]
+    dropped = [item for item in verdicts if not item.watchlist and not item.pending]
+    groups = (("Watchlist", watchlist), ("Pending maturity", pending), ("Dropped", dropped))
+    counts = " · ".join(f"{len(group)} {label}" for label, group in groups)
+    coverage = f"{len(verdicts)} unique pools across {dataset.page_count} requested pages · {counts}"
+    base = PRO_BASE if dataset.sources["new"] == PRO_URL else PUBLIC_BASE
+    endpoints = [
+        (FEEDS[feed], url, "" if feed in dataset.sources else " (not captured in this snapshot)")
+        for feed, url in source_urls(base).items()
+    ]
+    sources_md = [f"- `{label}`: <{url}>{note}" for label, url, note in endpoints]
+    sources_html = " · ".join(
+        f'<a href="{escape(url)}">{label}</a>{note}' for label, url, note in endpoints
+    )
+    markdown = [
+        f"# PoolScout · {day}", "", "Solana pool screening brief", "",
+        f"As of {as_of} · {dataset.mode}", "",
+        "Source endpoints", "", *sources_md, "",
+        f"[{CREDIT}]({CREDIT_URL})", "", coverage, "", "## Hard rules", "",
+    ]
+    html = [
+        '<header><h1>PoolScout</h1><p>Solana pool screening brief</p>',
+        f'<p class="muted">As of <time datetime="{as_of}">{as_of}</time> · {dataset.mode}</p>',
+        f'<p>Source endpoints · {sources_html}</p><p>'
+        f'<a href="{CREDIT_URL}">{CREDIT}</a> · '
+        f'<a href="brief-{day}.md">Markdown brief</a></p></header>',
+        f'<p class="panel">{coverage}</p>',
+        '<details><summary>Hard rules and coverage limits</summary><ul>',
+    ]
+    for name, description in RULES:
+        markdown.append(f"- **{name}.** {description}")
+        html.append(f"<li><strong>{name}.</strong> {escape(description)}</li>")
+    markdown.extend(["", LIMITS])
+    html.append(f"</ul><p>{escape(LIMITS)}</p></details>")
+
+    for label, group in groups:
+        markdown.extend(["", f"## {label} ({len(group)})", ""])
+        html.append(f"<section><h2>{label} ({len(group)})</h2>")
+        if not group:
+            markdown.append("No pools in this group.")
+            html.append("<p>No pools in this group.</p>")
+        for item in group:
+            failures = ", ".join(check.name for check in item.checks if not check.passed)
+            heading = failures or "All hard rules passed"
+            pool_url = POOL_URL + item.address if item.address != "Unavailable" else None
+            label_md = f"[`{item.address}`]({pool_url})" if pool_url else "Pool address unavailable"
+            label_html = (f'<a class="address" href="{pool_url}">{item.address}</a>'
+                          if pool_url else "Pool address unavailable")
+            context = f"Feed: {item.source_feed}"
+            context_html = escape(context)
+            if item.dex:
+                dex_md = item.dex.replace("\r", " ").replace("\n", " ")
+                dex_md = "".join(f"\\{char}" if char in "\\`*_<>&[]" else char for char in dex_md)
+                context += f" · DEX: {dex_md}"
+                context_html += f" · DEX: {escape(item.dex)}"
+            markdown.extend([f"### {label_md}", "", context, "", heading, ""])
+            html.append(f"<details><summary>{label_html} · {heading}</summary>"
+                        f"<p>{context_html}</p><ul>")
+            for check in item.checks:
+                status = "Pass" if check.passed else "Fail"
+                kind = "pass" if check.passed else "drop"
+                markdown.append(f"- **{check.name} · {status}.** {check.evidence}")
+                html.append(f'<li><strong class="{kind}">{check.name} · {status}.</strong> '
+                            f'{escape(check.evidence)}</li>')
+            markdown.append("")
+            html.append("</ul></details>")
+        html.append("</section>")
+    return "\n".join(markdown).rstrip() + "\n", shell("\n".join(html))
+
+
+def write_brief(dataset, directory: Path):
+    markdown, html = render(dataset)
+    day = dataset.as_of.date().isoformat()
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, content in ((f"brief-{day}.md", markdown), (f"brief-{day}.html", html),
+                          ("index.html", html)):
+        with NamedTemporaryFile(dir=directory, delete=False) as temp:
+            staging = Path(temp.name)
+            try:
+                temp.write(content.encode("utf-8"))
+                temp.close()
+                staging.replace(directory / name)
+            finally:
+                staging.unlink(missing_ok=True)
+    return day
