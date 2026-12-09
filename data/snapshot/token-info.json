@@ -1,0 +1,339 @@
+{
+  "5hoicGYihxLcYJx9ivVw8S2SDhTUwj62tNMZe3zjQACR": {
+    "data": {
+      "attributes": {
+        "address": "5hoicGYihxLcYJx9ivVw8S2SDhTUwj62tNMZe3zjQACR",
+        "banner_image_url": null,
+        "categories": [],
+        "coingecko_coin_id": null,
+        "decimals": 6,
+        "description": "**ACR Fund \u53d1\u5e03\u4e86\u5173\u4e8e\u7f8e\u56fd\u52a0\u5bc6\u50a8\u5907\u7684\u5185\u5bb9\u3002** \u80cc\u666f\u662f\u56f4\u7ed5\u7f8e\u56fd\u6218\u7565\u52a0\u5bc6\u50a8\u5907\u7684\u516c\u5f00\u8fa9\u8bba\u548c\u653f\u7b56\u63a8\u8fdb\uff0c\u8be5\u4ee3\u5e01\u5c06\u4e8e 2026 \u5e74 12 \u6708 9 \u65e5\u5728 Solana \u94fe\u4e0a\u63a8\u51fa\uff0c\u4f5c\u4e3a\u4e00\u79cd\u793e\u533a\u9a71\u52a8\u7684\u65b9\u5f0f\uff0c\u8ba9\u4efb\u4f55\u4eba\u5747\u53ef\u5728\u94fe\u4e0a\u6301\u6709\u8fd9\u4e00\u7406\u5ff5\u7684\u4e00\u90e8\u5206\u3002\u5176\u6807\u5fd7\u4e3a\u4e00\u53ea\u5f3a\u58ee\u7684\u91d1\u8272\u516c\u725b\u5934\u90e8\u4fa7\u9762\u5f62\u8c61\uff0c\u89d2\u5411\u4e0a\u5f2f\u66f2\uff0c\u7f6e\u4e8e\u6df1\u84dd\u8272\u80cc\u666f\u7684\u5706\u5f62\u6846\u67b6\u5185\uff0c\u8c61\u5f81\u529b\u91cf\u3001\u7f8e\u56fd\u7684\u51b3\u5fc3\u4ee5\u53ca\u5bf9\u6570\u5b57\u50a8\u5907\u7684\u770b\u6da8\u4fe1\u5ff5\u3002",
+        "developer_address": null,
+        "developer_holding_percentage": null,
+        "discord_url": null,
+        "farcaster_url": null,
+        "freeze_authority": null,
+        "gt_category_ids": [],
+        "gt_score": 63.63636363636363,
+        "gt_score_details": {
+          "creation": 0.0,
+          "holders": 62.5,
+          "info": 20.0,
+          "pool": 57.143,
+          "transaction": 100.0
+        },
+        "gt_verified": false,
+        "holders": {
+          "count": 9,
+          "distribution_percentage": {
+            "11_20": null,
+            "21_40": null,
+            "rest": "0.0001",
+            "top_10": "99.9999"
+          },
+          "last_updated": "2026-12-09T18:02:47Z"
+        },
+        "image": {
+          "large": "https://assets.geckoterminal.com/6rr16eslaqown8gn3yam9lfpkw8o",
+          "small": "https://assets.geckoterminal.com/8lpxe5mginwr97mdk7ocb5qnotyz",
+          "thumb": "https://assets.geckoterminal.com/fbaqghx4kaoozi7bxtnhpc4z2p6u"
+        },
+        "image_url": "https://assets.geckoterminal.com/6rr16eslaqown8gn3yam9lfpkw8o",
+        "is_honeypot": "unknown",
+        "is_nsfw": false,
+        "mint_authority": null,
+        "name": "American Crypto Reserve",
+        "symbol": "ACR",
+        "telegram_handle": null,
+        "twitter_handle": null,
+        "websites": [],
+        "zora_url": null
+      },
+      "id": "solana_5hoicGYihxLcYJx9ivVw8S2SDhTUwj62tNMZe3zjQACR",
+      "type": "token"
+    }
+  },
+  "9yt2mPbcitJLFqzmDn9bmQHDBXRzEjarmZ1JUkpEpump": {
+    "data": {
+      "attributes": {
+        "address": "9yt2mPbcitJLFqzmDn9bmQHDBXRzEjarmZ1JUkpEpump",
+        "banner_image_url": null,
+        "categories": [],
+        "coingecko_coin_id": null,
+        "decimals": 6,
+        "description": "stand together. hold together. we are a powerful people and we rise as one \u270a",
+        "developer_address": "7rxV7jov7sWuhjLSwjmtBjmR2rCL1NRZxJyCidy681pj",
+        "developer_holding_percentage": "0.0",
+        "discord_url": null,
+        "farcaster_url": null,
+        "freeze_authority": "no",
+        "gt_category_ids": [],
+        "gt_score": null,
+        "gt_score_details": {
+          "creation": 0.0,
+          "holders": 0.0,
+          "info": 0.0,
+          "pool": 0.0,
+          "transaction": 0.0
+        },
+        "gt_verified": false,
+        "holders": {
+          "count": null,
+          "distribution_percentage": null,
+          "last_updated": "2026-12-09T18:03:29Z"
+        },
+        "image": {
+          "large": "https://assets.geckoterminal.com/14wn2jn62xqriipd5kdub09ep2so",
+          "small": "https://assets.geckoterminal.com/1wan6kp7l4urv8gpfi4j34ecc8hi",
+          "thumb": "https://assets.geckoterminal.com/4uqdj4qr0cembh49939lv3ux9qyl"
+        },
+        "image_url": "https://assets.geckoterminal.com/14wn2jn62xqriipd5kdub09ep2so",
+        "is_honeypot": "unknown",
+        "is_nsfw": false,
+        "launchpad_details": {
+          "completed": true,
+          "completed_at": "2026-12-09T18:04:12.000Z",
+          "graduation_percentage": 100.0,
+          "migrated_destination_pool_address": "4heLU9KN92dpj5JKkk23j8TX7dRhYVYaxGfNBQbTYDNC"
+        },
+        "mint_authority": "no",
+        "name": "Asian Lives Matter",
+        "symbol": "ALM",
+        "telegram_handle": "almcoin_channel",
+        "twitter_handle": "ALMCoinX",
+        "websites": [
+          "https://asianlivesmatter.live"
+        ],
+        "zora_url": null
+      },
+      "id": "solana_9yt2mPbcitJLFqzmDn9bmQHDBXRzEjarmZ1JUkpEpump",
+      "type": "token"
+    }
+  },
+  "AXeLpJo3LxmKsQvVkqGYyf9xFo2SCwz43ukRXp1TBjj1": {
+    "data": {
+      "attributes": {
+        "address": "AXeLpJo3LxmKsQvVkqGYyf9xFo2SCwz43ukRXp1TBjj1",
+        "banner_image_url": null,
+        "categories": [],
+        "coingecko_coin_id": null,
+        "decimals": 6,
+        "description": null,
+        "developer_address": "9kSYM92mSPs5zhbdbZyWxhjoXmCMCoJrYxKBDdUnFRjE",
+        "developer_holding_percentage": "0.0",
+        "discord_url": null,
+        "farcaster_url": null,
+        "freeze_authority": "no",
+        "gt_category_ids": [],
+        "gt_score": 18.7012987012987,
+        "gt_score_details": {
+          "creation": 0.0,
+          "holders": 31.25,
+          "info": 0.0,
+          "pool": 28.571,
+          "transaction": 0.0
+        },
+        "gt_verified": false,
+        "holders": {
+          "count": null,
+          "distribution_percentage": null,
+          "last_updated": "2026-12-09T18:05:03Z"
+        },
+        "image": {
+          "large": null,
+          "small": null,
+          "thumb": null
+        },
+        "image_url": null,
+        "is_honeypot": "unknown",
+        "is_nsfw": false,
+        "launchpad_details": {
+          "completed": true,
+          "completed_at": "2026-12-09T18:03:26.000Z",
+          "graduation_percentage": 100.0,
+          "migrated_destination_pool_address": "5tvVB9iSGrduxkR7JGMasGu4Fwcp4SdLLPaQxmEwUfZd"
+        },
+        "mint_authority": "no",
+        "name": "MemeCoin Ltd",
+        "symbol": "MEMECOIN",
+        "telegram_handle": null,
+        "twitter_handle": null,
+        "websites": [],
+        "zora_url": null
+      },
+      "id": "solana_AXeLpJo3LxmKsQvVkqGYyf9xFo2SCwz43ukRXp1TBjj1",
+      "type": "token"
+    }
+  },
+  "Dgj8i9nDk953fT5V7TXF8kcPCdGmXe3Bmi7csYmGTWXk": {
+    "data": {
+      "attributes": {
+        "address": "Dgj8i9nDk953fT5V7TXF8kcPCdGmXe3Bmi7csYmGTWXk",
+        "banner_image_url": null,
+        "categories": [],
+        "coingecko_coin_id": null,
+        "decimals": 6,
+        "description": null,
+        "developer_address": null,
+        "developer_holding_percentage": null,
+        "discord_url": null,
+        "farcaster_url": null,
+        "freeze_authority": null,
+        "gt_category_ids": [],
+        "gt_score": null,
+        "gt_score_details": {
+          "creation": 0.0,
+          "holders": 0.0,
+          "info": 0.0,
+          "pool": 0.0,
+          "transaction": 0.0
+        },
+        "gt_verified": false,
+        "holders": {
+          "count": null,
+          "distribution_percentage": null,
+          "last_updated": null
+        },
+        "image": {
+          "large": null,
+          "small": null,
+          "thumb": null
+        },
+        "image_url": null,
+        "is_honeypot": "unknown",
+        "is_nsfw": false,
+        "mint_authority": null,
+        "name": "MemeCoin Ltd",
+        "symbol": "MemeCoin",
+        "telegram_handle": null,
+        "twitter_handle": "JuanLatino0/status/2130723580002406486",
+        "websites": [
+          "https://www.gov.uk/hmrc-internal-manuals/international-exchange-of-information/ieim8000340"
+        ],
+        "zora_url": null
+      },
+      "id": "solana_Dgj8i9nDk953fT5V7TXF8kcPCdGmXe3Bmi7csYmGTWXk",
+      "type": "token"
+    }
+  },
+  "EWnw3693Arpk7qdXrMNS7xfWqkK6ffzr7mPDumaoC2w4": {
+    "data": {
+      "attributes": {
+        "address": "EWnw3693Arpk7qdXrMNS7xfWqkK6ffzr7mPDumaoC2w4",
+        "banner_image_url": null,
+        "categories": [],
+        "coingecko_coin_id": null,
+        "decimals": 6,
+        "description": null,
+        "developer_address": null,
+        "developer_holding_percentage": null,
+        "discord_url": null,
+        "farcaster_url": null,
+        "freeze_authority": null,
+        "gt_category_ids": [],
+        "gt_score": 69.87012987012987,
+        "gt_score_details": {
+          "creation": 0.0,
+          "holders": 77.5,
+          "info": 20.0,
+          "pool": 57.143,
+          "transaction": 100.0
+        },
+        "gt_verified": false,
+        "holders": {
+          "count": 323,
+          "distribution_percentage": {
+            "11_20": "0.0",
+            "21_40": "0.0",
+            "rest": "0.0",
+            "top_10": "100.0"
+          },
+          "last_updated": "2026-12-09T18:04:02Z"
+        },
+        "image": {
+          "large": "https://assets.geckoterminal.com/qpcmihl820ojsql6ex1lbe3szzkw",
+          "small": "https://assets.geckoterminal.com/26lyvcn9apu8vyuk3r55irgtwmh6",
+          "thumb": "https://assets.geckoterminal.com/acpl91cgop27q5ghglukh5f76r38"
+        },
+        "image_url": "https://assets.geckoterminal.com/qpcmihl820ojsql6ex1lbe3szzkw",
+        "is_honeypot": "unknown",
+        "is_nsfw": false,
+        "mint_authority": null,
+        "name": "XMR",
+        "symbol": "MONERO",
+        "telegram_handle": null,
+        "twitter_handle": null,
+        "websites": [],
+        "zora_url": null
+      },
+      "id": "solana_EWnw3693Arpk7qdXrMNS7xfWqkK6ffzr7mPDumaoC2w4",
+      "type": "token"
+    }
+  },
+  "GqnGXHfVyQWvCSEmqzAEMyHe8XdPmYJzNMxCYcqFpump": {
+    "data": {
+      "attributes": {
+        "address": "GqnGXHfVyQWvCSEmqzAEMyHe8XdPmYJzNMxCYcqFpump",
+        "banner_image_url": null,
+        "categories": [
+          "Pump Fun"
+        ],
+        "coingecko_coin_id": null,
+        "decimals": 6,
+        "description": "UBF",
+        "developer_address": "AigEou31BFDiEkRwyFeFHg8s5TMBqiBrHKs4bck2VDKn",
+        "developer_holding_percentage": "0.0",
+        "discord_url": null,
+        "farcaster_url": null,
+        "freeze_authority": "no",
+        "gt_category_ids": [
+          "pump-fun"
+        ],
+        "gt_score": 86.75324675324674,
+        "gt_score_details": {
+          "creation": 0.0,
+          "holders": 85.0,
+          "info": 40.0,
+          "pool": 100.0,
+          "transaction": 80.0
+        },
+        "gt_verified": false,
+        "holders": {
+          "count": 4814,
+          "distribution_percentage": {
+            "11_20": "0.428",
+            "21_40": "0.856",
+            "rest": "98.1945",
+            "top_10": "0.5215"
+          },
+          "last_updated": "2026-12-09T18:04:50Z"
+        },
+        "image": {
+          "large": "https://assets.geckoterminal.com/cgmalwqpbpj0o8s3qkokkcokxy7h",
+          "small": "https://assets.geckoterminal.com/34hub1tneldrqcr6tj5ddytd6onq",
+          "thumb": "https://assets.geckoterminal.com/r7xbrzpem80lek7qbfy18dff6ymp"
+        },
+        "image_url": "https://assets.geckoterminal.com/cgmalwqpbpj0o8s3qkokkcokxy7h",
+        "is_honeypot": "unknown",
+        "is_nsfw": false,
+        "launchpad_details": {
+          "completed": true,
+          "completed_at": "2026-12-08T01:08:29.000Z",
+          "graduation_percentage": 100.0,
+          "migrated_destination_pool_address": "6AwiVfbCrPLjSwGeFm4ACRbbHAf1nbXNVTssbk6yChFk"
+        },
+        "mint_authority": "no",
+        "name": "UBF",
+        "symbol": "UBF",
+        "telegram_handle": null,
+        "twitter_handle": null,
+        "websites": [
+          "https://ubf.buzz"
+        ],
+        "zora_url": null
+      },
+      "id": "solana_GqnGXHfVyQWvCSEmqzAEMyHe8XdPmYJzNMxCYcqFpump",
+      "type": "token"
+    }
+  }
+}

@@ -1,13 +1,52 @@
 {
+  "enrichment": {
+    "authority_checked_at_utc": "2026-12-09T18:05:20.695415+00:00",
+    "candidate_count": 6,
+    "mints": {
+      "5hoicGYihxLcYJx9ivVw8S2SDhTUwj62tNMZe3zjQACR": {
+        "authority": true,
+        "token_info": true
+      },
+      "9yt2mPbcitJLFqzmDn9bmQHDBXRzEjarmZ1JUkpEpump": {
+        "authority": true,
+        "token_info": true
+      },
+      "AXeLpJo3LxmKsQvVkqGYyf9xFo2SCwz43ukRXp1TBjj1": {
+        "authority": true,
+        "token_info": true
+      },
+      "Dgj8i9nDk953fT5V7TXF8kcPCdGmXe3Bmi7csYmGTWXk": {
+        "authority": false,
+        "token_info": true
+      },
+      "EWnw3693Arpk7qdXrMNS7xfWqkK6ffzr7mPDumaoC2w4": {
+        "authority": true,
+        "token_info": true
+      },
+      "GqnGXHfVyQWvCSEmqzAEMyHe8XdPmYJzNMxCYcqFpump": {
+        "authority": true,
+        "token_info": true
+      }
+    }
+  },
   "feeds": {
+    "discovery": {
+      "pages": [
+        "discovery-1.json",
+        "discovery-2.json",
+        "discovery-3.json"
+      ],
+      "pool_count": 55,
+      "source_url": "https://pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&reserve_in_usd_min=5000&sort=h24_volume_usd_desc"
+    },
     "new": {
       "pages": [
         "page-1.json",
         "page-2.json",
         "page-3.json"
       ],
-      "pool_count": 43,
-      "source_url": "https://api.geckoterminal.com/api/v2/networks/solana/new_pools"
+      "pool_count": 57,
+      "source_url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/new_pools"
     },
     "trending": {
       "pages": [
@@ -16,9 +55,9 @@
         "trending-3.json"
       ],
       "pool_count": 60,
-      "source_url": "https://api.geckoterminal.com/api/v2/networks/solana/trending_pools"
+      "source_url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/trending_pools"
     }
   },
-  "fetched_at_utc": "2026-12-09T16:18:36.288178+00:00",
-  "pool_count": 103
+  "fetched_at_utc": "2026-12-09T18:05:20.632621+00:00",
+  "pool_count": 172
 }
