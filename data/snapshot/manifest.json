@@ -1,0 +1,24 @@
+{
+  "feeds": {
+    "new": {
+      "pages": [
+        "page-1.json",
+        "page-2.json",
+        "page-3.json"
+      ],
+      "pool_count": 43,
+      "source_url": "https://api.geckoterminal.com/api/v2/networks/solana/new_pools"
+    },
+    "trending": {
+      "pages": [
+        "trending-1.json",
+        "trending-2.json",
+        "trending-3.json"
+      ],
+      "pool_count": 60,
+      "source_url": "https://api.geckoterminal.com/api/v2/networks/solana/trending_pools"
+    }
+  },
+  "fetched_at_utc": "2026-12-09T16:18:36.288178+00:00",
+  "pool_count": 103
+}
