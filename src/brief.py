@@ -69,7 +69,7 @@ def render(dataset):
         f'<a href="{CREDIT_URL}">{CREDIT}</a> · '
         f'<a href="brief-{day}.md">Markdown brief</a></p></header>',
         f'<p class="panel">{coverage}</p>',
-        '<details><summary>Hard rules and coverage limits</summary><ul>',
+        '<details open><summary>Hard rules and coverage limits</summary><ul>',
     ]
     for name, description in RULES:
         markdown.append(f"- **{name}.** {description}")
