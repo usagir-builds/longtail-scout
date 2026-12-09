@@ -46,3 +46,12 @@
 !/tests/
 /tests/*
 !/tests/test_scout.py
+
+!/src/authority.py
+!/src/deliver.py
+!/data/snapshot/authority.json
+!/data/snapshot/token-info.json
+!/data/snapshot/discovery-1.json
+!/data/snapshot/discovery-2.json
+!/data/snapshot/discovery-3.json
+!/docs/brief-post.md
