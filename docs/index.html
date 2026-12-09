@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PoolScout · Solana pool screening brief</title><style>
+:root{color-scheme:dark;--bg:#101820;--surface:#192630;--text:#edfaf7;--muted:#b6c8d0;--accent:#80e4bd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,sans-serif}
+main{width:min(100% - 2rem,62rem);margin:3rem auto}header{border-bottom:1px solid #3d515d;padding-bottom:1.2rem}
+h1{font-size:clamp(2.5rem,8vw,4.5rem);letter-spacing:-.06em;margin:0;line-height:1.1}
+h2{margin:1.75rem 0 .5rem}p{margin:.5rem 0}.muted{color:var(--muted)}a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.panel,details{background:var(--surface);border-radius:.65rem;padding:.85rem 1rem;margin:.6rem 0}
+summary{cursor:pointer;overflow-wrap:anywhere}li{margin:.25rem 0}.drop{color:#ffb8a2}
+.pass{color:var(--accent)}.address{overflow-wrap:anywhere;font-family:monospace}
+</style>
+<main><header><h1>PoolScout</h1><p>Solana pool screening brief</p>
+<p class="muted">As of <time datetime="2026-12-09T16:18:36.288178+00:00">2026-12-09T16:18:36.288178+00:00</time> · Snapshot</p>
+<p>Source endpoints · <a href="https://api.geckoterminal.com/api/v2/networks/solana/new_pools">new_pools</a> · <a href="https://api.geckoterminal.com/api/v2/networks/solana/trending_pools">trending_pools</a></p><p><a href="https://www.coingecko.com/en/api/">Data by CoinGecko API</a> · <a href="brief-2026-12-09.md">Markdown brief</a></p></header>
+<p class="panel">103 unique pools across 6 requested pages · 3 Watchlist · 3 Pending maturity · 97 Dropped</p>
+<details><summary>Hard rules and coverage limits</summary><ul>
+<li><strong>Liquidity.</strong> USD reserve ≥ $5,000 (reserve_in_usd).</li>
+<li><strong>Age.</strong> 5 minutes to 48 hours inclusive (pool_created_at subtracted from the as-of time).</li>
+<li><strong>Turnover.</strong> 24h USD volume ÷ reserve ≤ 25× (volume_usd.h24 and reserve_in_usd).</li>
+<li><strong>Trades.</strong> 24h buys + sells ≥ 20 (transactions.h24).</li>
+<li><strong>Participant balance.</strong> The smaller side is ≥ 15% of buyer + seller counts (transactions.h24.buyers and .sellers).</li>
+<li><strong>Unique traders.</strong> 24h unique traders ≥ 10 (transactions.h24.unique_traders).</li>
+</ul><p>Missing or invalid required values cause a drop. Mint and freeze authorities cannot be evaluated from these endpoints. Watchlist means the pool passed this screen. Pools younger than five minutes that pass every other rule are pending maturity.</p></details>
+<section><h2>Watchlist (3)</h2>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/6AwiVfbCrPLjSwGeFm4ACRbbHAf1nbXNVTssbk6yChFk">6AwiVfbCrPLjSwGeFm4ACRbbHAf1nbXNVTssbk6yChFk</a> · All hard rules passed</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 1610852.2018</li>
+<li><strong class="pass">Age · Pass.</strong> Created 2026-12-08T01:08:29+00:00 · age 141007.288178s (39h 10m 07s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 962135.626953925 · reserve USD 1610852.2018 · ratio 0.597×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 84922 · sells 66136 · total 151058</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 2454 · sellers 2417 · smaller share 49.62%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 2467</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/ChnkwCm9vQZwNJgaYV4eQM95rn3PFFEa26CCHq8i9o2T">ChnkwCm9vQZwNJgaYV4eQM95rn3PFFEa26CCHq8i9o2T</a> · All hard rules passed</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 69281.0575</li>
+<li><strong class="pass">Age · Pass.</strong> Created 2026-12-08T21:52:19+00:00 · age 66377.288178s (18h 26m 17s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 1412095.48379963 · reserve USD 69281.0575 · ratio 20.382×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 39622 · sells 25456 · total 65078</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 26890 · sellers 20036 · smaller share 42.70%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 26919</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/AYzvYWV6Q2pHWs18JRAesCZUzxRp6JVg8WavWbVmk1Gs">AYzvYWV6Q2pHWs18JRAesCZUzxRp6JVg8WavWbVmk1Gs</a> · All hard rules passed</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 19768.7037</li>
+<li><strong class="pass">Age · Pass.</strong> Created 2026-12-07T17:16:30+00:00 · age 169326.288178s (47h 2m 06s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 298661.640227547 · reserve USD 19768.7037 · ratio 15.108×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 6009 · sells 4963 · total 10972</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 1549 · sellers 1648 · smaller share 48.45%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 2207</li>
+</ul></details>
+</section>
+<section><h2>Pending maturity (3)</h2>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/FWCvf883wYSiNWKhV645RrUB26t9aMd3n6Cmevw8cPdn">FWCvf883wYSiNWKhV645RrUB26t9aMd3n6Cmevw8cPdn</a> · Age</summary><p>Feed: new · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 76477.1241</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:58+00:00 · age 98.288178s (1m 38s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 3761.7864236046 · reserve USD 76477.1241 · ratio 0.049×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 20 · sells 4 · total 24</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 20 · sellers 4 · smaller share 16.67%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 20</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/HGiA8mYQfNsM33z8bJuBxe4EuLcwZyYb8yfBfWszGrJa">HGiA8mYQfNsM33z8bJuBxe4EuLcwZyYb8yfBfWszGrJa</a> · Age</summary><p>Feed: new · DEX: meteora-damm-v2</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 28485.7708</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:39+00:00 · age 117.288178s (1m 57s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 7689.8102972653 · reserve USD 28485.7708 · ratio 0.270×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 56 · sells 24 · total 80</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 51 · sellers 17 · smaller share 25.00%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 51</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/FLjkQCmxY8H5xi2SoVFgazESGKD66U7wSawCGCBs9Xaj">FLjkQCmxY8H5xi2SoVFgazESGKD66U7wSawCGCBs9Xaj</a> · Age</summary><p>Feed: new · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 14560.5824</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:15:43+00:00 · age 173.288178s (2m 53s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 48972.0123697411 · reserve USD 14560.5824 · ratio 3.363×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 298 · sells 371 · total 669</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 208 · sellers 105 · smaller share 33.55%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 213</li>
+</ul></details>
+</section>
+<section><h2>Dropped (97)</h2>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw">Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw</a> · Age</summary><p>Feed: trending · DEX: raydium</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 3680610.3567</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2024-10-18T06:09:47+00:00 · age 67601329.288178s (18778h 8m 49s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 283030.89126293 · reserve USD 3680610.3567 · ratio 0.077×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 544 · sells 784 · total 1328</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 140 · sellers 115 · smaller share 45.10%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 225</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx">EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx</a> · Age</summary><p>Feed: trending · DEX: raydium</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 3410422.3472</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2023-11-20T20:10:04+00:00 · age 96322112.288178s (26756h 8m 32s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 227969.505829641 · reserve USD 3410422.3472 · ratio 0.067×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 609 · sells 1243 · total 1852</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 55 · sellers 55 · smaller share 50.00%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 96</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9">3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9</a> · Age</summary><p>Feed: trending · DEX: meteora</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 3308128.5737</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2025-01-18T06:53:58+00:00 · age 59649878.288178s (16569h 24m 38s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 1145691.0239232 · reserve USD 3308128.5737 · ratio 0.346×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 2336 · sells 3692 · total 6028</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 340 · sellers 259 · smaller share 43.24%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 476</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C">2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C</a> · Age</summary><p>Feed: trending · DEX: orca</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 2951559.7913</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-05-09T02:35:31+00:00 · age 18538985.288178s (5149h 43m 05s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 7810183.26120275 · reserve USD 2951559.7913 · ratio 2.646×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 7205 · sells 9331 · total 16536</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 686 · sellers 911 · smaller share 42.96%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1201</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/HnhpJPJgBG2KwniMTNW8cVBHvk1hFog3RC3kjnyc23tD">HnhpJPJgBG2KwniMTNW8cVBHvk1hFog3RC3kjnyc23tD</a> · Age</summary><p>Feed: trending · DEX: raydium-clmm</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 2692850.5984</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2025-08-29T18:54:46+00:00 · age 40339430.288178s (11205h 23m 50s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 488979.556489969 · reserve USD 2692850.5984 · ratio 0.182×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 1100 · sells 646 · total 1746</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 297 · sellers 199 · smaller share 40.12%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 382</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/3wijQvPKm6jHQrAkfPpok5o8WjCWPm1DGG17NmeW8q1w">3wijQvPKm6jHQrAkfPpok5o8WjCWPm1DGG17NmeW8q1w</a> · Age</summary><p>Feed: trending · DEX: orca</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 2663111.5675</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-05-01T00:07:21+00:00 · age 19239075.288178s (5344h 11m 15s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 4933874.56651514 · reserve USD 2663111.5675 · ratio 1.853×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 6587 · sells 12473 · total 19060</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 4111 · sellers 5692 · smaller share 41.94%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 9252</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/FjuBy7jjf9DXj9d3R7cHpvcnoFW2iQxf7F7P3vqx4Jza">FjuBy7jjf9DXj9d3R7cHpvcnoFW2iQxf7F7P3vqx4Jza</a> · Age</summary><p>Feed: trending · DEX: raydium-clmm</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 2497134.8497</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-06-12T15:57:12+00:00 · age 15553284.288178s (4320h 21m 24s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 4217684.17517168 · reserve USD 2497134.8497 · ratio 1.689×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 21631 · sells 23542 · total 45173</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 5301 · sellers 5827 · smaller share 47.64%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 6447</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp">Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp</a> · Age</summary><p>Feed: trending · DEX: raydium</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 2340065.3214</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-05-01T00:03:14+00:00 · age 19239322.288178s (5344h 15m 22s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 551348.330410386 · reserve USD 2340065.3214 · ratio 0.236×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 1538 · sells 1892 · total 3430</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 190 · sellers 191 · smaller share 49.87%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 312</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/DmAsjXoceoL5vTKZbYpTpXPo7MKm16FMfNMm3PJFiUha">DmAsjXoceoL5vTKZbYpTpXPo7MKm16FMfNMm3PJFiUha</a> · Age</summary><p>Feed: trending · DEX: raydium</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 2065144.8821</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-05-01T00:01:27+00:00 · age 19239429.288178s (5344h 17m 09s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 2183578.30053387 · reserve USD 2065144.8821 · ratio 1.057×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 8659 · sells 8635 · total 17294</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 315 · sellers 500 · smaller share 38.65%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 620</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/6qz7THwQvcjF3HyDGLuKaLBUk6EyJKeZXZMWLAeiwfjd">6qz7THwQvcjF3HyDGLuKaLBUk6EyJKeZXZMWLAeiwfjd</a> · Age</summary><p>Feed: trending · DEX: meteora</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 2009961.651</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-03-23T12:39:55+00:00 · age 22563521.288178s (6267h 38m 41s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 199121.122575592 · reserve USD 2009961.651 · ratio 0.099×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 650 · sells 295 · total 945</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 181 · sellers 126 · smaller share 41.04%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 247</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/9t1H1uDJ558iMPNkEPSN1fqkpC4XSPQ6cqSf6uEsTfTR">9t1H1uDJ558iMPNkEPSN1fqkpC4XSPQ6cqSf6uEsTfTR</a> · Age</summary><p>Feed: trending · DEX: raydium</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 1378854.7216</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2023-12-21T16:31:17+00:00 · age 93656839.288178s (26015h 47m 19s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 81184.3422132022 · reserve USD 1378854.7216 · ratio 0.059×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 717 · sells 743 · total 1460</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 250 · sellers 201 · smaller share 44.57%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 297</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3">HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 1343469.3736</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-07-26T16:32:43+00:00 · age 11749553.288178s (3263h 45m 53s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 531788.804314925 · reserve USD 1343469.3736 · ratio 0.396×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 2690 · sells 2001 · total 4691</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 904 · sellers 878 · smaller share 49.27%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1389</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX">B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX</a> · Age</summary><p>Feed: trending · DEX: raydium</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 1234334.2008</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2024-10-19T11:36:39+00:00 · age 67495317.288178s (18748h 41m 57s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 249848.376910728 · reserve USD 1234334.2008 · ratio 0.202×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 1565 · sells 1894 · total 3459</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 109 · sellers 143 · smaller share 43.25%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 186</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/58fzJMbX5PatnfJPqWWsqkVFPRKptkbb5r2vCw4Qq3z9">58fzJMbX5PatnfJPqWWsqkVFPRKptkbb5r2vCw4Qq3z9</a> · Age</summary><p>Feed: trending · DEX: raydium</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 1209480.7783</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-05-01T00:01:51+00:00 · age 19239405.288178s (5344h 16m 45s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 761317.15885339 · reserve USD 1209480.7783 · ratio 0.629×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 4090 · sells 4250 · total 8340</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 374 · sellers 298 · smaller share 44.35%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 509</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg">AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg</a> · Age</summary><p>Feed: trending · DEX: orca</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 1016511.2647</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-08-05T03:58:13+00:00 · age 10930823.288178s (3036h 20m 23s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 1221223.37297989 · reserve USD 1016511.2647 · ratio 1.201×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 3251 · sells 3106 · total 6357</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 1332 · sellers 1333 · smaller share 49.98%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1680</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/GjvW8JQSpKG5ogjyD3zozfaeJSShTajS5ZFrexT8L12k">GjvW8JQSpKG5ogjyD3zozfaeJSShTajS5ZFrexT8L12k</a> · Age</summary><p>Feed: trending · DEX: raydium</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 959677.2402</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2024-11-13T19:03:45+00:00 · age 65308491.288178s (18141h 14m 51s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 382951.065760311 · reserve USD 959677.2402 · ratio 0.399×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 2986 · sells 3491 · total 6477</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 180 · sellers 244 · smaller share 42.45%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 336</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr">Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 581328.7404</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-10-07T01:44:30+00:00 · age 5495646.288178s (1526h 34m 06s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 1383392.51534768 · reserve USD 581328.7404 · ratio 2.380×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 6770 · sells 6063 · total 12833</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 2484 · sellers 2156 · smaller share 46.47%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 3580</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD">B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD</a> · Age</summary><p>Feed: trending · DEX: raydium</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 504717.8067</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-09-21T15:45:01+00:00 · age 6827615.288178s (1896h 33m 35s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 235818.852243845 · reserve USD 504717.8067 · ratio 0.467×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 320 · sells 428 · total 748</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 188 · sellers 214 · smaller share 46.77%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 366</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX">zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX</a> · Age</summary><p>Feed: trending · DEX: meteora</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 492314.4521</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-08-12T10:51:40+00:00 · age 10301216.288178s (2861h 26m 56s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 984349.787227073 · reserve USD 492314.4521 · ratio 1.999×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 3493 · sells 4637 · total 8130</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 1270 · sellers 1276 · smaller share 49.88%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 2015</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/Cb7ZRgPLhji3Th7htXyKEqbXvNjPpeTvckXuWakBUhXu">Cb7ZRgPLhji3Th7htXyKEqbXvNjPpeTvckXuWakBUhXu</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 290660.0404</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-09-09T20:32:15+00:00 · age 7847181.288178s (2179h 46m 21s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 86917.587044 · reserve USD 290660.0404 · ratio 0.299×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 357 · sells 190 · total 547</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 128 · sellers 115 · smaller share 47.33%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 211</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8">HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 208261.3375</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-10-27T19:13:28+00:00 · age 3704708.288178s (1029h 5m 08s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 907422.293487421 · reserve USD 208261.3375 · ratio 4.357×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 9474 · sells 8016 · total 17490</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 405 · sellers 366 · smaller share 47.47%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 522</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz">Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 205896.9883</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-10-25T16:43:15+00:00 · age 3886521.288178s (1079h 35m 21s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 409110.970406582 · reserve USD 205896.9883 · ratio 1.987×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 4117 · sells 2341 · total 6458</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 1173 · sellers 1084 · smaller share 48.03%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1679</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9">5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9</a> · Age</summary><p>Feed: trending · DEX: orca</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 191170.667</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-05-01T00:00:04+00:00 · age 19239512.288178s (5344h 18m 32s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 155708.036239572 · reserve USD 191170.667 · ratio 0.814×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 3812 · sells 3992 · total 7804</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 935 · sellers 1018 · smaller share 47.88%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1686</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/3AVWFgZ2urZH62b7Lh7nSGjgymrmdb8N9LELvJ6vDmoN">3AVWFgZ2urZH62b7Lh7nSGjgymrmdb8N9LELvJ6vDmoN</a> · Age</summary><p>Feed: trending · DEX: meteora</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 157318.6906</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-11-20T20:35:34+00:00 · age 1626182.288178s (451h 43m 02s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 747377.378013843 · reserve USD 157318.6906 · ratio 4.751×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 2258 · sells 1898 · total 4156</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 895 · sellers 944 · smaller share 48.67%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1434</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/4R8CiMnJWDNoes3fQi1ccPFJygPXazaHaWpHrN3rZeNj">4R8CiMnJWDNoes3fQi1ccPFJygPXazaHaWpHrN3rZeNj</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 143709.804</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-09-19T19:06:59+00:00 · age 6988297.288178s (1941h 11m 37s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 61422.6949505423 · reserve USD 143709.804 · ratio 0.427×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 295 · sells 314 · total 609</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 134 · sellers 208 · smaller share 39.18%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 280</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/CaysL4cjU1BuB9ECvhQ4yNQBVt7eug3GcZjndcJdf5JU">CaysL4cjU1BuB9ECvhQ4yNQBVt7eug3GcZjndcJdf5JU</a> · Age</summary><p>Feed: trending · DEX: raydium</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 136490.472</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2025-01-26T23:26:07+00:00 · age 58899149.288178s (16360h 52m 29s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 164792.381135327 · reserve USD 136490.472 · ratio 1.207×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 3977 · sells 2467 · total 6444</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 3224 · sellers 1892 · smaller share 36.98%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 4387</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/Fsh341BW29hKREf9tuWqKBXxRSXNV3752E7pgH4LPXqU">Fsh341BW29hKREf9tuWqKBXxRSXNV3752E7pgH4LPXqU</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 129781.256</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-06-21T18:50:21+00:00 · age 14765295.288178s (4101h 28m 15s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 8733.4915592401 · reserve USD 129781.256 · ratio 0.067×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 50900 · sells 21755 · total 72655</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 50899 · sellers 21483 · smaller share 29.68%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 72377</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq">A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 126144.3064</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-02-05T09:01:05+00:00 · age 26551051.288178s (7375h 17m 31s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 325613.849905673 · reserve USD 126144.3064 · ratio 2.581×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 2237 · sells 1929 · total 4166</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 943 · sellers 787 · smaller share 45.49%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1134</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/6e7V9eegCHw997T72MxgwwJipZ6GJyZF8NvjkzT1rvpN">6e7V9eegCHw997T72MxgwwJipZ6GJyZF8NvjkzT1rvpN</a> · Age</summary><p>Feed: trending · DEX: meteora</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 125219.9569</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-06-28T06:38:56+00:00 · age 14204380.288178s (3945h 39m 40s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 134487.41372625 · reserve USD 125219.9569 · ratio 1.074×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 1379 · sells 1501 · total 2880</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 588 · sellers 637 · smaller share 48.00%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 988</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/DChXQ4qFPpNPEDfZLNiwvPhrVuuFGfqEDLAAZbiZHUWf">DChXQ4qFPpNPEDfZLNiwvPhrVuuFGfqEDLAAZbiZHUWf</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 122655.3267</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-10-20T03:03:35+00:00 · age 4367701.288178s (1213h 15m 01s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 107169.9746745 · reserve USD 122655.3267 · ratio 0.874×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 852 · sells 764 · total 1616</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 304 · sellers 251 · smaller share 45.23%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 460</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/B4Wmjc6PvjCtU3qSVS3eTT9Mr4M5V5jBkRQctWANTc71">B4Wmjc6PvjCtU3qSVS3eTT9Mr4M5V5jBkRQctWANTc71</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 116599.125</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-10-21T15:58:26+00:00 · age 4234810.288178s (1176h 20m 10s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 178080.07838129 · reserve USD 116599.125 · ratio 1.527×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 1906 · sells 1273 · total 3179</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 653 · sellers 598 · smaller share 47.80%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 944</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/3qCiZdvg6GeU9jr3f57het9FDVuKej4zv5ZeJhmDmpXL">3qCiZdvg6GeU9jr3f57het9FDVuKej4zv5ZeJhmDmpXL</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 116309.1561</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2025-09-25T05:26:21+00:00 · age 38055135.288178s (10570h 52m 15s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 398585.410583486 · reserve USD 116309.1561 · ratio 3.427×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 2636 · sells 2456 · total 5092</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 1017 · sellers 1150 · smaller share 46.93%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1626</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/GjTpwasQpHWQGCaCqG5V4WHfUWXxsWLD47giJ5qQVEHR">GjTpwasQpHWQGCaCqG5V4WHfUWXxsWLD47giJ5qQVEHR</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 114736.5756</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-03T21:46:48+00:00 · age 498708.288178s (138h 31m 48s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 617354.843267494 · reserve USD 114736.5756 · ratio 5.381×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 3989 · sells 2936 · total 6925</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 1578 · sellers 1205 · smaller share 43.30%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1933</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/Ckp1kwZqosaLU1h3zWtuaMBubyWM7LX3cxYezRVin7p2">Ckp1kwZqosaLU1h3zWtuaMBubyWM7LX3cxYezRVin7p2</a> · Age</summary><p>Feed: trending · DEX: orca</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 101109.515</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-05-01T00:00:07+00:00 · age 19239509.288178s (5344h 18m 29s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 221791.191853066 · reserve USD 101109.515 · ratio 2.194×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 5722 · sells 5383 · total 11105</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 950 · sellers 978 · smaller share 49.27%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1694</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/8ewuF2o8ACro7fqWepZ3tKhkbBjndZU4Ldk9scRPw83d">8ewuF2o8ACro7fqWepZ3tKhkbBjndZU4Ldk9scRPw83d</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 90643.3857</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-09-28T09:13:09+00:00 · age 6246327.288178s (1735h 5m 27s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 36449.2605848238 · reserve USD 90643.3857 · ratio 0.402×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 305 · sells 301 · total 606</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 159 · sellers 165 · smaller share 49.07%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 247</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn">cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 82115.1997</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-10-09T04:48:07+00:00 · age 5311829.288178s (1475h 30m 29s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 124387.573782221 · reserve USD 82115.1997 · ratio 1.515×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 1309 · sells 1240 · total 2549</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 522 · sellers 592 · smaller share 46.86%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 846</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/BHKyty1uDDxSwAkhkefn8ZwNQZjfQrmC672D2UW874dD">BHKyty1uDDxSwAkhkefn8ZwNQZjfQrmC672D2UW874dD</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 75127.9921</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-09-29T20:03:28+00:00 · age 6120908.288178s (1700h 15m 08s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 142327.057175279 · reserve USD 75127.9921 · ratio 1.894×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 1481 · sells 1386 · total 2867</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 635 · sellers 661 · smaller share 49.00%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 868</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/HCJQeigNKtXYAhtaTUnBQVdhePZcJ923xT1yijvhFVad">HCJQeigNKtXYAhtaTUnBQVdhePZcJ923xT1yijvhFVad</a> · Turnover</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 68845.9863</li>
+<li><strong class="pass">Age · Pass.</strong> Created 2026-12-08T21:33:22+00:00 · age 67514.288178s (18h 45m 14s)</li>
+<li><strong class="drop">Turnover · Fail.</strong> Volume USD 3092293.85669858 · reserve USD 68845.9863 · ratio 44.916×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 128080 · sells 42781 · total 170861</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 10999 · sellers 8256 · smaller share 42.88%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 11020</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/DjbLtX1HRGZZrJgJ7CwTX6SN3D7tBLiytkGwomBUwTVB">DjbLtX1HRGZZrJgJ7CwTX6SN3D7tBLiytkGwomBUwTVB</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 54556.7562</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-11-19T20:53:29+00:00 · age 1711507.288178s (475h 25m 07s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 90205.829636685 · reserve USD 54556.7562 · ratio 1.653×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 1125 · sells 1068 · total 2193</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 405 · sellers 439 · smaller share 47.99%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 607</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/8XaK2NrSqHPvKPEAGb8emmzZn9iRQ2QPcxDcqT8picfW">8XaK2NrSqHPvKPEAGb8emmzZn9iRQ2QPcxDcqT8picfW</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 50717.0143</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-05T18:30:36+00:00 · age 337680.288178s (93h 48m 00s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 509902.219862481 · reserve USD 50717.0143 · ratio 10.054×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 3756 · sells 3017 · total 6773</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 1288 · sellers 1216 · smaller share 48.56%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1720</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc">DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 41483.4001</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-01T14:40:19+00:00 · age 697097.288178s (193h 38m 17s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 44914.1770951513 · reserve USD 41483.4001 · ratio 1.083×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 31824 · sells 30752 · total 62576</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 31718 · sellers 30262 · smaller share 48.83%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 32347</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/GjEKrkpqLEyWAH8spViksbdXsQBJA3tBsihwih4MEbNn">GjEKrkpqLEyWAH8spViksbdXsQBJA3tBsihwih4MEbNn</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 40653.8981</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-07T01:03:45+00:00 · age 227691.288178s (63h 14m 51s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 648837.654953593 · reserve USD 40653.8981 · ratio 15.960×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 6759 · sells 5247 · total 12006</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 2191 · sellers 2135 · smaller share 49.35%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 2754</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/FnHWfV49ywCtGCDTyf34AVN8BiXxcgXUKqLctkrkP1gQ">FnHWfV49ywCtGCDTyf34AVN8BiXxcgXUKqLctkrkP1gQ</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 34781.985</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-11-23T21:11:11+00:00 · age 1364845.288178s (379h 7m 25s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 57269.6802238774 · reserve USD 34781.985 · ratio 1.647×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 1057 · sells 689 · total 1746</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 376 · sellers 334 · smaller share 47.04%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 477</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/J7SLUMCEDcFBZiXsJs2LzxNMhsW7Na4ywKEVLqyVhqvi">J7SLUMCEDcFBZiXsJs2LzxNMhsW7Na4ywKEVLqyVhqvi</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 29280.4954</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-03T01:07:50+00:00 · age 573046.288178s (159h 10m 46s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 647940.118619616 · reserve USD 29280.4954 · ratio 22.129×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 7371 · sells 6843 · total 14214</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 2136 · sellers 2484 · smaller share 46.23%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 3202</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/HDdRBMyVg8BXH8Zwz3EYLhsBfssS3RDncM16xa16bypB">HDdRBMyVg8BXH8Zwz3EYLhsBfssS3RDncM16xa16bypB</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 28695.2846</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-05T00:35:16+00:00 · age 402200.288178s (111h 43m 20s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 289939.050038635 · reserve USD 28695.2846 · ratio 10.104×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 3620 · sells 2798 · total 6418</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 1119 · sellers 1002 · smaller share 47.24%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1408</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/BwmG7qfCbcLVMnJ2b2uNeUbYKkmbY4gXazSN4qRwL7LJ">BwmG7qfCbcLVMnJ2b2uNeUbYKkmbY4gXazSN4qRwL7LJ</a> · Turnover</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 28449.2042</li>
+<li><strong class="pass">Age · Pass.</strong> Created 2026-12-09T05:45:26+00:00 · age 37990.288178s (10h 33m 10s)</li>
+<li><strong class="drop">Turnover · Fail.</strong> Volume USD 796006.454954427 · reserve USD 28449.2042 · ratio 27.980×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 10056 · sells 8787 · total 18843</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 2839 · sellers 2389 · smaller share 45.70%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 3133</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/FktzPPXejbQLNhbBQdqJyJbhmwMmcykzzMuLBpk5X7Gb">FktzPPXejbQLNhbBQdqJyJbhmwMmcykzzMuLBpk5X7Gb</a> · Turnover</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 24773.7992</li>
+<li><strong class="pass">Age · Pass.</strong> Created 2026-12-08T21:46:55+00:00 · age 66701.288178s (18h 31m 41s)</li>
+<li><strong class="drop">Turnover · Fail.</strong> Volume USD 3274883.51694452 · reserve USD 24773.7992 · ratio 132.191×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 48118 · sells 40131 · total 88249</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 9553 · sellers 8608 · smaller share 47.40%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 10711</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/AirCDeU4yL6hjuina65mtWAKzmex7STKZSiNMYZhzKt2">AirCDeU4yL6hjuina65mtWAKzmex7STKZSiNMYZhzKt2</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 24610.5705</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-11-25T18:22:09+00:00 · age 1202187.288178s (333h 56m 27s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 61494.8215464312 · reserve USD 24610.5705 · ratio 2.499×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 1340 · sells 1802 · total 3142</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 399 · sellers 890 · smaller share 30.95%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1014</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/GR2Fb1RPzX6xqwFEx1TF3hNAuckDhxvG21Vqf2yNz5JL">GR2Fb1RPzX6xqwFEx1TF3hNAuckDhxvG21Vqf2yNz5JL</a> · Age</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 21841.8486</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-07T15:25:48+00:00 · age 175968.288178s (48h 52m 48s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 361834.289454167 · reserve USD 21841.8486 · ratio 16.566×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 5899 · sells 4554 · total 10453</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 1323 · sellers 1584 · smaller share 45.51%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1989</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo">HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo</a> · Turnover</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 21771.3618</li>
+<li><strong class="pass">Age · Pass.</strong> Created 2026-12-09T12:10:13+00:00 · age 14903.288178s (4h 8m 23s)</li>
+<li><strong class="drop">Turnover · Fail.</strong> Volume USD 1121734.83043814 · reserve USD 21771.3618 · ratio 51.523×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 15894 · sells 12581 · total 28475</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 4212 · sellers 3501 · smaller share 45.39%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 4763</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/DooKsMJL138KtXmumQ14rrupLFPXwTDyn1azRzUXHcWH">DooKsMJL138KtXmumQ14rrupLFPXwTDyn1azRzUXHcWH</a> · Turnover</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 12534.5015</li>
+<li><strong class="pass">Age · Pass.</strong> Created 2026-12-09T10:00:02+00:00 · age 22714.288178s (6h 18m 34s)</li>
+<li><strong class="drop">Turnover · Fail.</strong> Volume USD 641797.371808734 · reserve USD 12534.5015 · ratio 51.202×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 12660 · sells 9690 · total 22350</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 3298 · sellers 2917 · smaller share 46.93%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 3722</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/Bp7BdMt9en4Tp1CLA4tjGcKmZE7dfebm9Jd1nKdfVivi">Bp7BdMt9en4Tp1CLA4tjGcKmZE7dfebm9Jd1nKdfVivi</a> · Turnover</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 10706.72</li>
+<li><strong class="pass">Age · Pass.</strong> Created 2026-12-08T19:28:42+00:00 · age 74994.288178s (20h 49m 54s)</li>
+<li><strong class="drop">Turnover · Fail.</strong> Volume USD 758053.515999567 · reserve USD 10706.72 · ratio 70.802×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 10394 · sells 8586 · total 18980</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 2453 · sellers 2279 · smaller share 48.16%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 2678</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/BYEdLiTXmcwe5CpGjbak2HrAGh8UchyGy3S4ifzahbPk">BYEdLiTXmcwe5CpGjbak2HrAGh8UchyGy3S4ifzahbPk</a> · Turnover</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 9311.536</li>
+<li><strong class="pass">Age · Pass.</strong> Created 2026-12-08T14:03:55+00:00 · age 94481.288178s (26h 14m 41s)</li>
+<li><strong class="drop">Turnover · Fail.</strong> Volume USD 1042491.14027055 · reserve USD 9311.536 · ratio 111.957×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 23011 · sells 17124 · total 40135</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 4853 · sellers 4917 · smaller share 49.67%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 5931</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama">4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama</a> · Age, Participant balance</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 1726483.7769</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2025-04-20T18:30:26+00:00 · age 51659290.288178s (14349h 48m 10s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 140360.157776235 · reserve USD 1726483.7769 · ratio 0.081×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 1404 · sells 404 · total 1808</li>
+<li><strong class="drop">Participant balance · Fail.</strong> Buyers 1112 · sellers 167 · smaller share 13.06%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1228</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/9G24syPyQwcobjZRoyTgb6ohMNhgLaZ3DWq6ey4rXYqC">9G24syPyQwcobjZRoyTgb6ohMNhgLaZ3DWq6ey4rXYqC</a> · Age, Participant balance</summary><p>Feed: new · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 94727.6477</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:15:43+00:00 · age 173.288178s (2m 53s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 106597.925072629 · reserve USD 94727.6477 · ratio 1.125×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 205 · sells 103 · total 308</li>
+<li><strong class="drop">Participant balance · Fail.</strong> Buyers 109 · sellers 12 · smaller share 9.92%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 110</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/9d6fbbtAGjM6eFHo4NpsPrDgnwhZNdetgewHmupZTVjV">9d6fbbtAGjM6eFHo4NpsPrDgnwhZNdetgewHmupZTVjV</a> · Age, Turnover</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 13723.9703</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-10-08T23:07:08+00:00 · age 5332288.288178s (1481h 11m 28s)</li>
+<li><strong class="drop">Turnover · Fail.</strong> Volume USD 423752.396776223 · reserve USD 13723.9703 · ratio 30.877×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 5539 · sells 4438 · total 9977</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 1537 · sellers 1405 · smaller share 47.76%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 1678</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/7FBuN77Tt148wxZiehCdGBdB3F1TUZ8uiEN6BZdwv9PY">7FBuN77Tt148wxZiehCdGBdB3F1TUZ8uiEN6BZdwv9PY</a> · Age, Participant balance</summary><p>Feed: new · DEX: pumpswap</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 8828.3988</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:06+00:00 · age 150.288178s (2m 30s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 2072.404386495 · reserve USD 8828.3988 · ratio 0.235×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 88 · sells 13 · total 101</li>
+<li><strong class="drop">Participant balance · Fail.</strong> Buyers 86 · sellers 11 · smaller share 11.34%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 88</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/7vNb9qhtUKULoNte6TceFr1wDzGdqd1RirXefDhVCz8k">7vNb9qhtUKULoNte6TceFr1wDzGdqd1RirXefDhVCz8k</a> · Liquidity, Age</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 3173.9026</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:48+00:00 · age 108.288178s (1m 48s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 7511.8410636587 · reserve USD 3173.9026 · ratio 2.367×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 127 · sells 68 · total 195</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 100 · sellers 50 · smaller share 33.33%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 104</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/ENYEHSyduTbFN1xoSEGaLu7c1F8AqKucdscMuV5Yypy2">ENYEHSyduTbFN1xoSEGaLu7c1F8AqKucdscMuV5Yypy2</a> · Liquidity, Age</summary><p>Feed: trending · DEX: orca</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 2500.9191</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-05-01T00:03:42+00:00 · age 19239294.288178s (5344h 14m 54s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 27180.1124184998 · reserve USD 2500.9191 · ratio 10.868×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 9631 · sells 8920 · total 18551</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 333 · sellers 307 · smaller share 47.97%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 489</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/6spdEBf2AAyC2jh7FQGH8awnPhoxbn9R77mLKGpHnMW3">6spdEBf2AAyC2jh7FQGH8awnPhoxbn9R77mLKGpHnMW3</a> · Liquidity, Age</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1474.8508</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:08+00:00 · age 148.288178s (2m 28s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 1287.3183675913 · reserve USD 1474.8508 · ratio 0.873×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 16 · sells 13 · total 29</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 13 · sellers 10 · smaller share 43.48%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 14</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/7PJhgbmJAZGZYSm55UAmDvUuaoTcTWVDjmnwCSRyUFdZ">7PJhgbmJAZGZYSm55UAmDvUuaoTcTWVDjmnwCSRyUFdZ</a> · Liquidity, Age</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1423.3625</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:15:39+00:00 · age 177.288178s (2m 57s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 1503.9819437963 · reserve USD 1423.3625 · ratio 1.057×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 17 · sells 13 · total 30</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 16 · sellers 12 · smaller share 42.86%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 16</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/ApDciFEXCxn2D6mEnobuA1nqeTa5NEK1faRQGRVtvrmu">ApDciFEXCxn2D6mEnobuA1nqeTa5NEK1faRQGRVtvrmu</a> · Liquidity, Age</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1407.9164</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:15:39+00:00 · age 177.288178s (2m 57s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 3094.1703896672 · reserve USD 1407.9164 · ratio 2.198×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 47 · sells 70 · total 117</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 46 · sellers 44 · smaller share 48.89%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 46</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/3ckurkQ35gd1u7e5fjJGToP21XvBs6qZWUJ4BiKfwaAz">3ckurkQ35gd1u7e5fjJGToP21XvBs6qZWUJ4BiKfwaAz</a> · Liquidity, Age</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1395.9734</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:15:39+00:00 · age 177.288178s (2m 57s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 901.8690510376 · reserve USD 1395.9734 · ratio 0.646×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 11 · sells 10 · total 21</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 11 · sellers 10 · smaller share 47.62%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 11</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/CFPy9iA2G2ZmxZ3SPfrQBiVWheS4CTEcG347CpDErJSF">CFPy9iA2G2ZmxZ3SPfrQBiVWheS4CTEcG347CpDErJSF</a> · Liquidity, Age</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1387.9173</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:02+00:00 · age 154.288178s (2m 34s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 1121.5169507972 · reserve USD 1387.9173 · ratio 0.808×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 22 · sells 21 · total 43</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 21 · sellers 20 · smaller share 48.78%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 21</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/9to3XJg45qUrQumUS1MHhrojB7XxWEXFFugruqcnxVjS">9to3XJg45qUrQumUS1MHhrojB7XxWEXFFugruqcnxVjS</a> · Liquidity, Age</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 325.2054</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:15:45+00:00 · age 171.288178s (2m 51s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 362.6845145929 · reserve USD 325.2054 · ratio 1.115×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 100 · sells 90 · total 190</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 10 · sellers 9 · smaller share 47.37%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 10</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/ADC5pGYaRkaYZff1BZJ5oj37uPboxMkFTKJC73kbEMWZ">ADC5pGYaRkaYZff1BZJ5oj37uPboxMkFTKJC73kbEMWZ</a> · Liquidity, Age</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 62.6251</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:02+00:00 · age 154.288178s (2m 34s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 272.9533342074 · reserve USD 62.6251 · ratio 4.359×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 36 · sells 30 · total 66</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 10 · sellers 9 · smaller share 47.37%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 10</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/CVzHtq6dMTTZ6LQkoQTtKEdgqm8BiK3FBsVzVmvQNgYc">CVzHtq6dMTTZ6LQkoQTtKEdgqm8BiK3FBsVzVmvQNgYc</a> · Liquidity, Age</summary><p>Feed: new · DEX: pumpswap</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 4.5069</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:04+00:00 · age 152.288178s (2m 32s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 68.4176124565 · reserve USD 4.5069 · ratio 15.181×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 55 · sells 36 · total 91</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 31 · sellers 15 · smaller share 32.61%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 35</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/8QfHNeUtcAgmQGzy1gbsCAS916ocUZwbL1BNVT5LPDr8">8QfHNeUtcAgmQGzy1gbsCAS916ocUZwbL1BNVT5LPDr8</a> · Liquidity, Age</summary><p>Feed: new · DEX: meteora-damm-v2</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 0.2314</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:15:43+00:00 · age 173.288178s (2m 53s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 0.2787546796 · reserve USD 0.2314 · ratio 1.205×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 16 · sells 9 · total 25</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 11 · sellers 6 · smaller share 35.29%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 14</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/AeycqZAVqXuo7MYSq6PGq693FqRqLiVmvvsFijChr2Lv">AeycqZAVqXuo7MYSq6PGq693FqRqLiVmvvsFijChr2Lv</a> · Liquidity, Age, Trades</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 2527.8418</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:58+00:00 · age 98.288178s (1m 38s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 1332.9434237421 · reserve USD 2527.8418 · ratio 0.527×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 9 · sells 10 · total 19</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 9 · sellers 8 · smaller share 47.06%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 12</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/EqPDoXhYAgtupSPYUXnGxWyiGNKH1ZiFCVqCDJvQjH9k">EqPDoXhYAgtupSPYUXnGxWyiGNKH1ZiFCVqCDJvQjH9k</a> · Liquidity, Age, Turnover</summary><p>Feed: trending · DEX: pumpswap</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 2372.1785</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-07T04:47:44+00:00 · age 214252.288178s (59h 30m 52s)</li>
+<li><strong class="drop">Turnover · Fail.</strong> Volume USD 310087.171686851 · reserve USD 2372.1785 · ratio 130.718×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 48177 · sells 40496 · total 88673</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 3145 · sellers 12543 · smaller share 20.05%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 12597</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/Fzv4Fj66wFgD2CoQnZeWoCk8MoamCNYgfj2kKB7V3A1e">Fzv4Fj66wFgD2CoQnZeWoCk8MoamCNYgfj2kKB7V3A1e</a> · Liquidity, Age, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1470.1405</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:38+00:00 · age 118.288178s (1m 58s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 104.089952585 · reserve USD 1470.1405 · ratio 0.071×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 10 · sells 10 · total 20</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 1 · sellers 1 · smaller share 50.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 1</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/9GbiejrwrGwkSGeKJ5a9EEbEMFCSo59M2LQQBg4HFz9M">9GbiejrwrGwkSGeKJ5a9EEbEMFCSo59M2LQQBg4HFz9M</a> · Liquidity, Age, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 410.5581</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:17:11+00:00 · age 85.288178s (1m 25s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 103.0563479757 · reserve USD 410.5581 · ratio 0.251×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 31 · sells 19 · total 50</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 6 · sellers 4 · smaller share 40.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 6</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/6ZJE7hiWogwn6akkZod49dVcvHexxNjRx7W8Lz3Lsc88">6ZJE7hiWogwn6akkZod49dVcvHexxNjRx7W8Lz3Lsc88</a> · Liquidity, Age, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 326.1033</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:40+00:00 · age 116.288178s (1m 56s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 60.2382309214 · reserve USD 326.1033 · ratio 0.185×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 21 · sells 20 · total 41</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 7 · sellers 6 · smaller share 46.15%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 7</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/sXCc3qSgA9GNnmDsojPetvP5Xsxa6Su1mfVoNDFT2bv">sXCc3qSgA9GNnmDsojPetvP5Xsxa6Su1mfVoNDFT2bv</a> · Liquidity, Age, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 240.6024</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:15:54+00:00 · age 162.288178s (2m 42s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 207.2458775012 · reserve USD 240.6024 · ratio 0.861×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 19 · sells 25 · total 44</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 5 · sellers 5 · smaller share 50.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 5</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/BZmHNUr6iMYNjcjBdPoA68xChAy5T6KageNJUhNaNtaf">BZmHNUr6iMYNjcjBdPoA68xChAy5T6KageNJUhNaNtaf</a> · Liquidity, Age, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 237.217</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:15:59+00:00 · age 157.288178s (2m 37s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 214.5981527072 · reserve USD 237.217 · ratio 0.905×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 67 · sells 57 · total 124</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 7 · sellers 6 · smaller share 46.15%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 7</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/H3LpMHkxKmbDF3ybue3S7hmC1sPFFSSxrhS2DGdb6k35">H3LpMHkxKmbDF3ybue3S7hmC1sPFFSSxrhS2DGdb6k35</a> · Liquidity, Age, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 213.7231</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:02+00:00 · age 154.288178s (2m 34s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 70.4080692076 · reserve USD 213.7231 · ratio 0.329×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 48 · sells 49 · total 97</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 5 · sellers 5 · smaller share 50.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 5</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/CKyuhQtJeT6GNyUxnrcCBQMSpjQXtmobwFMdkopW3ZxF">CKyuhQtJeT6GNyUxnrcCBQMSpjQXtmobwFMdkopW3ZxF</a> · Liquidity, Age, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 126.683</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:15:38+00:00 · age 178.288178s (2m 58s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 50.8404234168 · reserve USD 126.683 · ratio 0.401×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 16 · sells 17 · total 33</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 3 · sellers 3 · smaller share 50.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 3</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/895WyqHWcSV8HU9sfURtWSr9Z9pYDpgDr7XRe6L1jGUd">895WyqHWcSV8HU9sfURtWSr9Z9pYDpgDr7XRe6L1jGUd</a> · Liquidity, Age, Turnover</summary><p>Feed: new · DEX: pumpswap</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 63.4677</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:15:40+00:00 · age 176.288178s (2m 56s)</li>
+<li><strong class="drop">Turnover · Fail.</strong> Volume USD 2313.1844227645 · reserve USD 63.4677 · ratio 36.447×</li>
+<li><strong class="pass">Trades · Pass.</strong> Buys 273 · sells 242 · total 515</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 57 · sellers 40 · smaller share 41.24%</li>
+<li><strong class="pass">Unique traders · Pass.</strong> Unique traders 59</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/GoFbpVFiT2SfasQQXQYc2TFzz2jy2Sn9FsJzot47ckpC">GoFbpVFiT2SfasQQXQYc2TFzz2jy2Sn9FsJzot47ckpC</a> · Age, Trades, Participant balance, Unique traders</summary><p>Feed: new · DEX: meteora-damm-v2</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 25112.8117564068</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:17:03+00:00 · age 93.288178s (1m 33s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 1.6597906896 · reserve USD 25112.8117564068 · ratio 0.000×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 2 · sells 0 · total 2</li>
+<li><strong class="drop">Participant balance · Fail.</strong> Buyers 2 · sellers 0 · smaller share 0.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 2</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/BDDKPBHFAYsm8ZdgQzN91p9VmmLSY4668fsxqFGKqtrB">BDDKPBHFAYsm8ZdgQzN91p9VmmLSY4668fsxqFGKqtrB</a> · Age, Trades, Participant balance, Unique traders</summary><p>Feed: new · DEX: meteora-dbc</p><ul>
+<li><strong class="pass">Liquidity · Pass.</strong> Reserve USD 25101.0838</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:53+00:00 · age 103.288178s (1m 43s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 889.6797251091 · reserve USD 25101.0838 · ratio 0.035×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 5 · sells 0 · total 5</li>
+<li><strong class="drop">Participant balance · Fail.</strong> Buyers 4 · sellers 0 · smaller share 0.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 4</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/8xJKfvVAjBtg54L8kNMdQdHarEXKYtLsgK197VM9Fn1P">8xJKfvVAjBtg54L8kNMdQdHarEXKYtLsgK197VM9Fn1P</a> · Liquidity, Age, Trades, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1851.61359167394</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:17:11+00:00 · age 85.288178s (1m 25s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 52.4086096731 · reserve USD 1851.61359167394 · ratio 0.028×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 4 · sells 4 · total 8</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 2 · sellers 2 · smaller share 50.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 2</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/3Nnm4TwD5Z7Ubihnmn93RAwwtytS7rys1fXseR3VNpn2">3Nnm4TwD5Z7Ubihnmn93RAwwtytS7rys1fXseR3VNpn2</a> · Liquidity, Age, Trades, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1806.2139</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:47+00:00 · age 109.288178s (1m 49s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 601.5816468068 · reserve USD 1806.2139 · ratio 0.333×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 2 · sells 7 · total 9</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 2 · sellers 2 · smaller share 50.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 3</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/6BxfpEb2Em9QhutGGj6GUU9TYs6XxU56Fh4Lac4GP9oX">6BxfpEb2Em9QhutGGj6GUU9TYs6XxU56Fh4Lac4GP9oX</a> · Liquidity, Age, Trades, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1415.8893</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:50+00:00 · age 106.288178s (1m 46s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 44.2271651653 · reserve USD 1415.8893 · ratio 0.031×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 2 · sells 2 · total 4</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 2 · sellers 1 · smaller share 33.33%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 2</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/5hxBBmbjQhdEHk2PA1SkLHgxRzMPRZpbWP31Xq92qFJE">5hxBBmbjQhdEHk2PA1SkLHgxRzMPRZpbWP31Xq92qFJE</a> · Liquidity, Age, Trades, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1393.8184</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:56+00:00 · age 100.288178s (1m 40s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 38.4677820588 · reserve USD 1393.8184 · ratio 0.028×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 7 · sells 3 · total 10</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 3 · sellers 1 · smaller share 25.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 3</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/2hm7XBWn6RyXiAKcKY8Rr22q47UTnVfGRG3xEDiPBW4m">2hm7XBWn6RyXiAKcKY8Rr22q47UTnVfGRG3xEDiPBW4m</a> · Liquidity, Age, Trades, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1388.7616</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:45+00:00 · age 111.288178s (1m 51s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 14.811129153 · reserve USD 1388.7616 · ratio 0.011×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 6 · sells 1 · total 7</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 2 · sellers 1 · smaller share 33.33%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 2</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/BnFkuE5mnBymLG1aeCpTSokf2ZSDwRMAejougjvCtKbL">BnFkuE5mnBymLG1aeCpTSokf2ZSDwRMAejougjvCtKbL</a> · Liquidity, Age, Trades, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1388.299</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:40+00:00 · age 116.288178s (1m 56s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 902.2669094833 · reserve USD 1388.299 · ratio 0.650×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 7 · sells 6 · total 13</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 7 · sellers 6 · smaller share 46.15%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 7</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/7HZGw3KHgPU2nKbdoQyNZxSCYKaKUAuew5cN1xedCyje">7HZGw3KHgPU2nKbdoQyNZxSCYKaKUAuew5cN1xedCyje</a> · Liquidity, Age, Trades, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1346.6083</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:15:46+00:00 · age 170.288178s (2m 50s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 114.0839296373 · reserve USD 1346.6083 · ratio 0.085×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 2 · sells 2 · total 4</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 2 · sellers 2 · smaller share 50.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 2</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/9DrFNKQXSzAESgx9QUkjaLqSv8VfqnVCutuSAcHXodJQ">9DrFNKQXSzAESgx9QUkjaLqSv8VfqnVCutuSAcHXodJQ</a> · Liquidity, Age, Trades, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1240.1862</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:50+00:00 · age 106.288178s (1m 46s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 9.7973903283 · reserve USD 1240.1862 · ratio 0.008×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 5 · sells 1 · total 6</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 2 · sellers 1 · smaller share 33.33%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 2</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/DgoXpvrUKdQy4xy5yUMcsRfTbeZhbLMaY8TpYZGdEkBt">DgoXpvrUKdQy4xy5yUMcsRfTbeZhbLMaY8TpYZGdEkBt</a> · Liquidity, Age, Trades, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1162.702</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:51+00:00 · age 105.288178s (1m 45s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 53.9773580125 · reserve USD 1162.702 · ratio 0.046×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 1 · sells 2 · total 3</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 1 · sellers 2 · smaller share 33.33%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 2</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/8vyqgffrTVx8X54mS6copnkXUUQsbog8P8KGB7UfaR4b">8vyqgffrTVx8X54mS6copnkXUUQsbog8P8KGB7UfaR4b</a> · Liquidity, Age, Trades, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 818.3901</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:56+00:00 · age 100.288178s (1m 40s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 46.0162617612 · reserve USD 818.3901 · ratio 0.056×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 12 · sells 7 · total 19</li>
+<li><strong class="pass">Participant balance · Pass.</strong> Buyers 2 · sellers 2 · smaller share 50.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 2</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/4Qw8FG1rApB8dc7PNPrGesAcoHr7Qt71wkJ9R1YZF8iH">4Qw8FG1rApB8dc7PNPrGesAcoHr7Qt71wkJ9R1YZF8iH</a> · Liquidity, Age, Trades, Participant balance, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 2854.27027975381</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:17:07+00:00 · age 89.288178s (1m 29s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 52.5482846591 · reserve USD 2854.27027975381 · ratio 0.018×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 0 · sells 1 · total 1</li>
+<li><strong class="drop">Participant balance · Fail.</strong> Buyers 0 · sellers 1 · smaller share 0.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 1</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/8UdmMCUaXi6pANZgnoBK5XZfrZhqcdMHj68AvyBVes3M">8UdmMCUaXi6pANZgnoBK5XZfrZhqcdMHj68AvyBVes3M</a> · Liquidity, Age, Trades, Participant balance, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 2686.55542558548</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:17:09+00:00 · age 87.288178s (1m 27s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 14.2752898914 · reserve USD 2686.55542558548 · ratio 0.005×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 1 · sells 0 · total 1</li>
+<li><strong class="drop">Participant balance · Fail.</strong> Buyers 1 · sellers 0 · smaller share 0.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 1</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/6N7Bp49soP6nmbPVQcCyUkj5SegjSd1jCjvsSiqV528R">6N7Bp49soP6nmbPVQcCyUkj5SegjSd1jCjvsSiqV528R</a> · Liquidity, Age, Trades, Participant balance, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1445.45941585037</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:49+00:00 · age 107.288178s (1m 47s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 31.4854462225 · reserve USD 1445.45941585037 · ratio 0.022×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 1 · sells 0 · total 1</li>
+<li><strong class="drop">Participant balance · Fail.</strong> Buyers 1 · sellers 0 · smaller share 0.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 1</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/CuNuSo5Ehva8V8X7ePBrtMDFtdcZ9nstwD67mvaD1NNc">CuNuSo5Ehva8V8X7ePBrtMDFtdcZ9nstwD67mvaD1NNc</a> · Liquidity, Age, Trades, Participant balance, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 1417.0074</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:15:49+00:00 · age 167.288178s (2m 47s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 21.2342305527 · reserve USD 1417.0074 · ratio 0.015×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 3 · sells 0 · total 3</li>
+<li><strong class="drop">Participant balance · Fail.</strong> Buyers 3 · sellers 0 · smaller share 0.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 3</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/BUB7BtSTc9Awice88MDf2eHaPeag61BGU1FuvaiymXYT">BUB7BtSTc9Awice88MDf2eHaPeag61BGU1FuvaiymXYT</a> · Liquidity, Age, Trades, Participant balance, Unique traders</summary><p>Feed: new · DEX: pump-fun</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 686.258691559282</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:17:10+00:00 · age 86.288178s (1m 26s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 9.8338861085 · reserve USD 686.258691559282 · ratio 0.014×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 1 · sells 0 · total 1</li>
+<li><strong class="drop">Participant balance · Fail.</strong> Buyers 1 · sellers 0 · smaller share 0.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 1</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/4AW7h98wVuWG93mq262BmiYR7317QwqRE6gSKiZpsxia">4AW7h98wVuWG93mq262BmiYR7317QwqRE6gSKiZpsxia</a> · Liquidity, Age, Trades, Participant balance, Unique traders</summary><p>Feed: new · DEX: pumpswap</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 2.97439769968289</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:16:46+00:00 · age 110.288178s (1m 50s)</li>
+<li><strong class="pass">Turnover · Pass.</strong> Volume USD 0.2010087312 · reserve USD 2.97439769968289 · ratio 0.068×</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 0 · sells 1 · total 1</li>
+<li><strong class="drop">Participant balance · Fail.</strong> Buyers 0 · sellers 1 · smaller share 0.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 1</li>
+</ul></details>
+<details><summary><a class="address" href="https://www.geckoterminal.com/solana/pools/8MriazU1CxjEZaMFqFguqhm1g4cccW6Dccjvtwan2ern">8MriazU1CxjEZaMFqFguqhm1g4cccW6Dccjvtwan2ern</a> · Liquidity, Age, Turnover, Trades, Participant balance, Unique traders</summary><p>Feed: new · DEX: meteora-dbc</p><ul>
+<li><strong class="drop">Liquidity · Fail.</strong> Reserve USD 0.0</li>
+<li><strong class="drop">Age · Fail.</strong> Created 2026-12-09T16:15:43+00:00 · age 173.288178s (2m 53s)</li>
+<li><strong class="drop">Turnover · Fail.</strong> Volume USD 0.005605821395 · reserve USD 0.0 · ratio unavailable</li>
+<li><strong class="drop">Trades · Fail.</strong> Buys 1 · sells 0 · total 1</li>
+<li><strong class="drop">Participant balance · Fail.</strong> Buyers 1 · sellers 0 · smaller share 0.00%</li>
+<li><strong class="drop">Unique traders · Fail.</strong> Unique traders 1</li>
+</ul></details>
+</section></main>
+</html>
