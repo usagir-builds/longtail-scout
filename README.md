@@ -12,7 +12,7 @@ python3 run_scout.py
 
 Open [the latest brief](docs/index.html) in a browser. Each successful run also writes `docs/brief-YYYY-MM-DD.md` and `docs/brief-YYYY-MM-DD.html`, using the UTC as-of date. A successful rerun for the same day replaces that day's brief. For GitHub Pages, serve the repository's `docs/` folder.
 
-The [snapshot manifest](data/snapshot/manifest.json) records the bundled capture time, sampled feeds, and unique pool count. In a single-feed capture, all pools belong to the listed feed. Two-feed captures record per-feed counts after deduplication. To refresh the snapshot, run `python3 scripts/capture_snapshot.py` with network access and curl, then run `python3 run_scout.py` to regenerate the demo. Review the raw capture for private metadata and identifying token labels before publication.
+The [snapshot manifest](data/snapshot/manifest.json) records the bundled capture time, sampled feeds, and unique pool count. In a single-feed capture, all pools belong to the listed feed. Two-feed captures record per-feed counts after deduplication. To refresh the snapshot, run `python3 scripts/capture_snapshot.py` with network access and curl, then run `python3 run_scout.py` to regenerate the demo. The snapshot JSON files preserve unmodified public API responses for auditability, and the rendered brief omits third-party token names.
 
 ## How CoinGecko API is used
 
