@@ -1,11 +1,11 @@
-"""Capture unmodified keyless API response bodies from both feeds."""
+"""Capture unmodified pool pages and candidate evidence."""
 
 from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
 import re
-import subprocess
+from urllib.request import Request, build_opener
 import sys
 import time
 from tempfile import TemporaryDirectory
@@ -13,24 +13,29 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.data_source import PAGE_COUNT, PAGE_PREFIXES, PUBLIC_BASE, collect, page_rows, source_urls
+from run_scout import load_env
+from src.data_source import (PAGE_COUNT, PAGE_PREFIXES, PUBLIC_BASE, PRO_BASE, RejectRedirects,
+                             collect, enrich, page_rows, page_url, source_urls)
 
 
 def main():
     bodies = {}
-    sources = source_urls(PUBLIC_BASE)
+    load_env(ROOT / ".env")
+    key = os.environ.get("COINGECKO_API_KEY", "").strip()
+    sources = source_urls(PRO_BASE if key else PUBLIC_BASE)
+    headers = {"x-cg-pro-api-key": key} if key else {}
+    opener = build_opener(RejectRedirects())
     pages = {}
     feeds = {}
     for feed, url in sources.items():
         pages[feed] = []
         filenames = []
         for page in range(1, PAGE_COUNT + 1):
-            if bodies:
+            if bodies and not key:
                 time.sleep(2.5)
-            body = subprocess.check_output([
-                "curl", "--disable", "--fail", "--silent", "--show-error", "--max-time", "20",
-                f"{url}?page={page}",
-            ])
+            request = Request(page_url(url, page), headers=headers)
+            with opener.open(request, timeout=20) as response:
+                body = response.read()
             payload = json.loads(body)
             if not isinstance(payload, dict) or set(payload) != {"data"}:
                 raise ValueError(f"unexpected top-level fields in {feed} page {page}")
@@ -48,7 +53,11 @@ def main():
         raise ValueError("capture returned no pools")
     for feed, entry in feeds.items():
         entry["pool_count"] = sum(row["source_feed"] == feed for row in dataset.pools)
+    dataset, enrichment = enrich(dataset, key)
+    for name, payload in (("authority.json", dataset.authority), ("token-info.json", dataset.token_info)):
+        bodies[name] = (json.dumps(payload, indent=2, sort_keys=True) + "\n").encode()
     manifest = {
+        "enrichment": enrichment,
         "fetched_at_utc": as_of.isoformat(),
         "feeds": feeds,
         "pool_count": len(dataset.pools),
@@ -70,6 +79,6 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (subprocess.CalledProcessError, ValueError, OSError) as error:
-        print(f"PoolScout: snapshot capture failed: {error}", file=sys.stderr)
+    except (ValueError, OSError):
+        print("PoolScout: snapshot capture failed", file=sys.stderr)
         sys.exit(1)
