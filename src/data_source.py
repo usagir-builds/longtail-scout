@@ -1,22 +1,37 @@
 """Load recorded API pages or fetch current Solana pool feeds."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import os
 import time
+
+from .authority import DEFAULT_RPC, fetch_authority
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 PUBLIC_BASE = "https://api.geckoterminal.com/api/v2"
 PRO_BASE = "https://pro-api.coingecko.com/api/v3/onchain"
-FEEDS = {"new": "new_pools", "trending": "trending_pools"}
-PAGE_PREFIXES = {"new": "page", "trending": "trending"}
+FEEDS = {"new": "new_pools", "trending": "trending_pools", "discovery": "discovery"}
+PAGE_PREFIXES = {"new": "page", "trending": "trending", "discovery": "discovery"}
 PAGE_COUNT = 3
 
 
 def source_urls(base):
-    return {feed: f"{base}/networks/solana/{endpoint}" for feed, endpoint in FEEDS.items()}
+    urls = {feed: f"{base}/networks/solana/{endpoint}" for feed, endpoint in FEEDS.items()}
+
+
+    if base == PRO_BASE:
+        urls["discovery"] = f"{base}/pools/megafilter?networks=solana&reserve_in_usd_min=5000&sort=h24_volume_usd_desc"
+    else:
+        urls["discovery"] = f"{base}/networks/solana/pools?sort=h24_volume_usd_desc"
+    return urls
+
+
+def page_url(url, page):
+    separator = "&" if "?" in url else "?"
+    return f"{url}{separator}page={page}"
 
 
 PUBLIC_URL = source_urls(PUBLIC_BASE)["new"]
@@ -30,6 +45,9 @@ class Dataset:
     mode: str
     page_count: int
     pools: tuple
+    authority: dict = field(default_factory=dict)
+    token_info: dict = field(default_factory=dict)
+    checked_at: str | None = None
 
     @property
     def tier(self):
@@ -75,8 +93,8 @@ def load_snapshot(directory: Path):
     # The original bundled capture recorded only new_pools.
     if "feeds" in manifest:
         feeds = manifest["feeds"]
-        if set(feeds) != set(FEEDS):
-            raise ValueError("expected both snapshot feeds")
+        if set(feeds) not in ({"new", "trending"}, set(FEEDS)):
+            raise ValueError("unexpected snapshot feeds")
     else:
         feeds = {"new": {"source_url": manifest["source_url"],
                          "pages": manifest["capture_requests"]["pages"]}}
@@ -90,12 +108,22 @@ def load_snapshot(directory: Path):
             raise ValueError("unexpected snapshot source")
         filenames = entry["pages"]
         prefix = PAGE_PREFIXES[feed]
+        if feed == "discovery" and len(filenames) != PAGE_COUNT:
+            raise ValueError("expected three discovery pages")
         if not filenames or filenames != [f"{prefix}-{i}.json" for i in range(1, len(filenames) + 1)]:
             raise ValueError("snapshot pages must be listed in capture order")
         pages[feed] = [json.loads((directory / name).read_bytes()) for name in filenames]
     dataset = collect(pages, utc_timestamp(manifest["fetched_at_utc"]), sources, "Snapshot")
     if len(dataset.pools) != manifest["pool_count"]:
         raise ValueError("snapshot pool count differs from the manifest")
+    if "enrichment" in manifest:
+        entry = manifest["enrichment"]
+        checked_at = utc_timestamp(entry["authority_checked_at_utc"]).isoformat()
+        authority, token_info = (json.loads((directory / name).read_bytes())
+                                 for name in ("authority.json", "token-info.json"))
+        if not isinstance(authority, dict) or not isinstance(token_info, dict):
+            raise ValueError("expected per-mint enrichment maps")
+        dataset = replace(dataset, authority=authority, token_info=token_info, checked_at=checked_at)
     return dataset
 
 
@@ -106,7 +134,7 @@ class RejectRedirects(HTTPRedirectHandler):
 
 def fetch_live(api_key=""):
     sources = source_urls(PRO_BASE if api_key else PUBLIC_BASE)
-    headers = {"Accept": "application/json", "User-Agent": "PoolScout/1.0"}
+    headers = {"Accept": "application/json"}
     if api_key:
         headers["x-cg-pro-api-key"] = api_key
     opener = build_opener(RejectRedirects())
@@ -117,7 +145,7 @@ def fetch_live(api_key=""):
             if (feed != "new" or page > 1) and not api_key:
                 time.sleep(2.5)
             try:
-                request = Request(f"{url}?page={page}", headers=headers)
+                request = Request(page_url(url, page), headers=headers)
                 with opener.open(request, timeout=20) as response:
                     payload = json.load(response)
                 page_rows(payload)
@@ -128,4 +156,36 @@ def fetch_live(api_key=""):
             except ValueError:
                 raise ValueError(f"invalid response from live {feed} source on page {page}") from None
             pages[feed].append(payload)
-    return collect(pages, datetime.now(timezone.utc), sources, "Live")
+    dataset = collect(pages, datetime.now(timezone.utc), sources, "Live")
+    return enrich(dataset, api_key)[0]
+
+
+def enrich(dataset, api_key):
+    from .rules import base_mint, pool_verdict
+
+    candidates = []
+    for row in dataset.pools:
+        verdict = pool_verdict(row, dataset.as_of)
+        if verdict.watchlist or verdict.pending:
+            candidates.append(base_mint(row))
+    authority, tokens, presence = {}, {}, {}
+    opener = build_opener(RejectRedirects())
+    checked_at = datetime.now(timezone.utc).isoformat()
+    for mint in dict.fromkeys(m for m in candidates if m):
+        base = PRO_BASE if api_key else PUBLIC_BASE
+        url = f"{base}/networks/solana/tokens/{mint}" + ("/info" if api_key else "")
+        headers = {"x-cg-pro-api-key": api_key} if api_key else {}
+        try:
+            with opener.open(Request(url, headers=headers), timeout=20) as response:
+                payload = json.load(response)
+            if isinstance(payload, dict) and isinstance(payload.get("data"), dict):
+                tokens[mint] = payload
+        except Exception:
+            pass
+        result = fetch_authority(mint, os.environ.get("POOLSCOUT_SOLANA_RPC_URL") or DEFAULT_RPC)
+        if result.raw is not None:
+            authority[mint] = result.raw
+        presence[mint] = {"authority": mint in authority, "token_info": mint in tokens}
+    return (replace(dataset, authority=authority, token_info=tokens, checked_at=checked_at),
+            {"candidate_count": len(candidates), "authority_checked_at_utc": checked_at,
+             "mints": presence})

@@ -30,11 +30,9 @@ def shell(body):
             f'<main>{body}</main>\n</html>\n')
 
 
-def render(dataset):
-    as_of = dataset.as_of.isoformat()
-    day = dataset.as_of.date().isoformat()
+def grouped(dataset):
     verdicts = sorted(
-        (evaluate(row, dataset.as_of) for row in dataset.pools),
+        (evaluate(row, dataset.as_of, dataset.authority, dataset.token_info, dataset.checked_at) for row in dataset.pools),
         key=lambda item: (
             item.failed_count, item.reserve is None,
             item.reserve.copy_negate() if item.reserve is not None else 0,
@@ -44,9 +42,15 @@ def render(dataset):
     watchlist = [item for item in verdicts if item.watchlist]
     pending = [item for item in verdicts if item.pending]
     dropped = [item for item in verdicts if not item.watchlist and not item.pending]
-    groups = (("Watchlist", watchlist), ("Pending maturity", pending), ("Dropped", dropped))
+    return (("Watchlist", watchlist), ("Pending maturity", pending), ("Dropped", dropped))
+
+
+def render(dataset):
+    as_of = dataset.as_of.isoformat()
+    day = dataset.as_of.date().isoformat()
+    groups = grouped(dataset)
     counts = " · ".join(f"{len(group)} {label}" for label, group in groups)
-    coverage = f"{len(verdicts)} unique pools across {dataset.page_count} requested pages · {counts}"
+    coverage = f"{len(dataset.pools)} unique pools across {dataset.page_count} requested pages · {counts}"
     base = PRO_BASE if dataset.sources["new"] == PRO_URL else PUBLIC_BASE
     endpoints = [
         (FEEDS[feed], url, "" if feed in dataset.sources else " (not captured in this snapshot)")
@@ -106,6 +110,10 @@ def render(dataset):
                 markdown.append(f"- **{check.name} · {status}.** {check.evidence}")
                 html.append(f'<li><strong class="{kind}">{check.name} · {status}.</strong> '
                             f'{escape(check.evidence)}</li>')
+            for note in (item.authority_note, item.token_note):
+                if note:
+                    markdown.append(f"- {note}")
+                    html.append(f"<li>{escape(note)}</li>")
             markdown.append("")
             html.append("</ul></details>")
         html.append("</section>")
