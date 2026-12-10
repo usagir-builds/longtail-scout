@@ -1,11 +1,12 @@
 """Render a reproducible Markdown and HTML brief from one dataset."""
 
+import re
 from html import escape
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from .data_source import FEEDS, PRO_BASE, PUBLIC_BASE, PRO_URL, source_urls
-from .rules import LIMITS, RULES, evaluate
+from .rules import LIMITS, RULES, base_mint, evaluate, field, number
 
 CREDIT = "Data by CoinGecko API"
 CREDIT_URL = "https://www.coingecko.com/en/api/"
@@ -45,10 +46,65 @@ def grouped(dataset):
     return (("Watchlist", watchlist), ("Pending maturity", pending), ("Dropped", dropped))
 
 
+def pool_rows(dataset):
+    rows = {}
+    for row in dataset.pools:
+        address = field(row, "attributes", "address")
+        if not isinstance(address, str) or not re.fullmatch(r"[1-9A-HJ-NP-Za-km-z]{32,44}", address):
+            address = row["id"].removeprefix("solana_")
+            if not re.fullmatch(r"[1-9A-HJ-NP-Za-km-z]{32,44}", address):
+                address = "Unavailable"
+        rows.setdefault(address, row)
+    return rows
+
+
+def pair_symbol(row):
+    name = field(row, "attributes", "name")
+    return " ".join(name.split()) if isinstance(name, str) else ""
+
+
+def markdown_text(value):
+    value = value.replace("\r", " ").replace("\n", " ")
+    return "".join(f"\\{char}" if char in "\\`*_<>&[]" else char for char in value)
+
+
+def pool_identity(address, row):
+    if address == "Unavailable":
+        return "Pool address unavailable", "Pool address unavailable", "", ""
+    symbol = pair_symbol(row)
+    title = symbol or f"{address[:8]}…{address[-4:]}"
+    note = "" if symbol else " (pair symbol unavailable)"
+    pool_url = POOL_URL + address
+    solscan = "https://solscan.io/account/" + address
+    mint = base_mint(row)
+    token_url = f"https://solscan.io/token/{mint}"
+    token_md = f" · [Token]({token_url})" if mint else ""
+    token_html = f' · <a href="{token_url}">Token</a>' if mint else ""
+    return (f"[{markdown_text(title)}]({pool_url}){note}",
+            f'<a href="{pool_url}">{escape(title)}</a>{note}',
+            f"Pool `{address}` · [Solscan]({solscan}){token_md}",
+            f'<p>Pool <code class="address">{address}</code> · <a href="{solscan}">Solscan</a>{token_html}</p>')
+
+
+def usd(value):
+    return f"${number(value):,.4f}".rstrip("0").rstrip(".")
+
+
+def spotlight_metrics(row, item):
+    attrs = row["attributes"]
+    tx = attrs["transactions"]["h24"]
+    buys, sells, traders = (int(number(tx[key])) for key in ("buys", "sells", "unique_traders"))
+    return (f"24h trades {buys + sells:,} ({buys:,} buys, {sells:,} sells) · "
+            f"Unique traders {traders:,} · Reserve {usd(attrs['reserve_in_usd'])} · "
+            f"24h volume {usd(attrs['volume_usd']['h24'])} · "
+            f"Passed all {len(item.checks)} hard rules")
+
+
 def render(dataset):
     as_of = dataset.as_of.isoformat()
     day = dataset.as_of.date().isoformat()
     groups = grouped(dataset)
+    rows = pool_rows(dataset)
     counts = " · ".join(f"{len(group)} {label}" for label, group in groups)
     coverage = f"{len(dataset.pools)} unique pools across {dataset.page_count} requested pages · {counts}"
     base = PRO_BASE if dataset.sources["new"] == PRO_URL else PUBLIC_BASE
@@ -64,7 +120,7 @@ def render(dataset):
         f"# PoolScout · {day}", "", "Solana pool screening brief", "",
         f"As of {as_of} · {dataset.mode}", "",
         "Source endpoints", "", *sources_md, "",
-        f"[{CREDIT}]({CREDIT_URL})", "", coverage, "", "## Hard rules", "",
+        f"[{CREDIT}]({CREDIT_URL})", "", coverage, "", "## Watchlist spotlight", "",
     ]
     html = [
         '<header><h1>PoolScout</h1><p>Solana pool screening brief</p>',
@@ -73,8 +129,21 @@ def render(dataset):
         f'<a href="{CREDIT_URL}">{CREDIT}</a> · '
         f'<a href="brief-{day}.md">Markdown brief</a></p></header>',
         f'<p class="panel">{coverage}</p>',
-        '<details open><summary>Hard rules and coverage limits</summary><ul>',
+        '<section><h2>Watchlist spotlight</h2>',
     ]
+    watchlist = groups[0][1]
+    for item in watchlist:
+        row = rows.get(item.address)
+        title, anchor, address, address_html = pool_identity(item.address, row)
+        metrics = spotlight_metrics(row, item)
+        markdown.extend([f"### {title}", "", address, "", metrics, ""])
+        html.append(f'<article class="panel"><h3>{anchor}</h3>{address_html}<p>{metrics}</p></article>')
+    if not watchlist:
+        message = "No pool passed all hard rules in this run."
+        markdown.extend([message, ""])
+        html.append(f"<p>{message}</p>")
+    markdown.extend(["## Hard rules", ""])
+    html.append("</section><details open><summary>Hard rules and coverage limits</summary><ul>")
     for name, description in RULES:
         markdown.append(f"- **{name}.** {description}")
         html.append(f"<li><strong>{name}.</strong> {escape(description)}</li>")
@@ -90,20 +159,15 @@ def render(dataset):
         for item in group:
             failures = ", ".join(check.name for check in item.checks if not check.passed)
             heading = failures or "All hard rules passed"
-            pool_url = POOL_URL + item.address if item.address != "Unavailable" else None
-            label_md = f"[`{item.address}`]({pool_url})" if pool_url else "Pool address unavailable"
-            label_html = (f'<a class="address" href="{pool_url}">{item.address}</a>'
-                          if pool_url else "Pool address unavailable")
+            label_md, label_html, address_md, address_html = pool_identity(item.address, rows.get(item.address))
             context = f"Feed: {item.source_feed}"
             context_html = escape(context)
             if item.dex:
-                dex_md = item.dex.replace("\r", " ").replace("\n", " ")
-                dex_md = "".join(f"\\{char}" if char in "\\`*_<>&[]" else char for char in dex_md)
-                context += f" · DEX: {dex_md}"
+                context += f" · DEX: {markdown_text(item.dex)}"
                 context_html += f" · DEX: {escape(item.dex)}"
-            markdown.extend([f"### {label_md}", "", context, "", heading, ""])
+            markdown.extend([f"### {label_md}", "", address_md, "", context, "", heading, ""])
             html.append(f"<details><summary>{label_html} · {heading}</summary>"
-                        f"<p>{context_html}</p><ul>")
+                        f"{address_html}<p>{context_html}</p><ul>")
             for check in item.checks:
                 status = "Pass" if check.passed else "Fail"
                 kind = "pass" if check.passed else "drop"

@@ -4,7 +4,7 @@ import json
 from urllib.error import HTTPError
 from urllib.request import Request, build_opener
 
-from .brief import CREDIT, CREDIT_URL, grouped
+from .brief import CREDIT, CREDIT_URL, POOL_URL, grouped, pair_symbol, pool_rows
 from .data_source import RejectRedirects
 
 
@@ -13,17 +13,29 @@ def build_post(dataset):
     day = dataset.as_of.date()
     header = (f"PoolScout · {day}\nAs of {dataset.as_of.isoformat()} · {dataset.mode}\n"
               f"{len(watch)} Watchlist · {len(pending)} Pending maturity · {len(dropped)} Dropped")
-    watch_lines = [f"{v.address} · passed all rules · reserve ${v.reserve:,}" for v in watch]
+    rows = pool_rows(dataset)
+
+    def pool_link(address):
+        if address == "Unavailable":
+            return "Pool address unavailable"
+        return f"{pair_symbol(rows.get(address)) or address} · {POOL_URL}{address}"
+
+    watch_lines = [f"{pool_link(v.address)} · passed all rules · reserve ${v.reserve:,}" for v in watch]
     sections = {"Watchlist": watch_lines}
+    if pending:
+        sections["Pending maturity"] = [
+            f"{pool_link(verdict.address)} · {check.evidence.split(' · ')[0]}"
+            for verdict in pending for check in verdict.checks if not check.passed
+        ]
     for name in ("Mint authority", "Holder concentration", "Honeypot"):
-        lines = [f"{verdict.address} · {check.evidence.split(' · ')[0]}"
+        lines = [f"{pool_link(verdict.address)} · {check.evidence.split(' · ')[0]}"
                  for verdict in dropped for check in verdict.checks
                  if check.name == name and not check.passed]
         if lines:
             sections[f"Dropped by {name.lower()}"] = lines
     if len(sections) == 1:
         sections["Dropped by mint authority"] = []
-    footer = f"Full brief: brief-{day}.html\n{CREDIT} · {CREDIT_URL}"
+    footer = f"Full brief: brief-{day}.html · https://usagir-builds.github.io/longtail-scout/\n{CREDIT} · {CREDIT_URL}"
 
     def section(title, lines, count):
         entries = lines[:count]
