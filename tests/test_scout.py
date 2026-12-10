@@ -1,5 +1,6 @@
 import base64
 from dataclasses import replace
+from decimal import Decimal
 from urllib.error import HTTPError
 from datetime import timedelta
 import json
@@ -16,7 +17,7 @@ from run_scout import load_env
 from scripts import capture_snapshot
 from src.authority import CLASSIC, TOKEN_2022, fetch_authority, parse_authority
 from src.deliver import build_post, deliver
-from src.brief import render, write_brief
+from src.brief import POOL_URL, grouped, render, write_brief
 from src.data_source import (PRO_BASE, PUBLIC_BASE, PUBLIC_URL, collect, fetch_live,
                              load_snapshot, source_urls)
 from src.rules import evaluate, number
@@ -151,6 +152,65 @@ class ScoutTests(unittest.TestCase):
                                     for req in requests))
         self.assertEqual(sleep.call_count, 8)
 
+
+    def test_pair_symbol_and_links(self):
+        row = candidate(name="TEST / SOL")
+        del row["attributes"]["address"]
+        dataset = replace(self.dataset, pools=(row,), authority={MINT: account()})
+        markdown, html = render(dataset)
+        url = POOL_URL + MINT
+        self.assertIn(f"### [TEST / SOL]({url})", markdown)
+        self.assertIn(f'<a href="{url}">TEST / SOL</a>', html)
+        for output in (markdown, html):
+            self.assertIn("https://solscan.io/account/" + MINT, output)
+        self.assertIn(f"TEST / SOL · {url} · passed all rules", build_post(dataset))
+
+    def test_pending_pool_in_post(self):
+        for name in ("TEST / SOL", ""):
+            with self.subTest(name=name):
+                row = candidate(name=name, pool_created_at="2026-12-09T11:57:08Z")
+                dataset = replace(self.dataset, pools=(row,), authority={MINT: account()})
+                self.assertIn(f"\n\nPending maturity\n{name or MINT} · {POOL_URL}{MINT} · "
+                              "Created 2026-12-09T11:57:08+00:00", build_post(dataset))
+
+    def test_token_link_in_spotlight_and_entry(self):
+        row = candidate(address="2" * 32)
+        dataset = replace(self.dataset, pools=(row,), authority={MINT: account()})
+        markdown, html = render(dataset)
+        url = f"https://solscan.io/token/{MINT}"
+        for section in markdown.split("## Hard rules"):
+            self.assertIn(f"[Token]({url})", section)
+        for section in html.split("<summary>Hard rules and coverage limits</summary>"):
+            self.assertIn(f'<a href="{url}">Token</a>', section)
+
+    def test_missing_pair_symbol(self):
+        markdown, html = render(self.dataset)
+        url = POOL_URL + MINT
+        self.assertIn(f"### [11111111…1111]({url}) (pair symbol unavailable)", markdown)
+        self.assertIn(f'<a href="{url}">11111111…1111</a> (pair symbol unavailable)', html)
+        for output in (markdown, html):
+            self.assertIn("No pool passed all hard rules in this run.", output)
+            self.assertIn("https://solscan.io/account/" + MINT, output)
+
+    def test_bundled_watchlist_spotlight(self):
+        directory = ROOT / "data" / "snapshot"
+        dataset = load_snapshot(directory)
+        survivor, = grouped(dataset)[0][1]
+        attrs = next(row["attributes"] for prefix in ("page", "trending", "discovery")
+                     for path in sorted(directory.glob(f"{prefix}-*.json"))
+                     for row in json.loads(path.read_text())["data"]
+                     if row["attributes"]["address"] == survivor.address)
+        tx = attrs["transactions"]["h24"]
+        buys, sells = tx["buys"], tx["sells"]
+        reserve = f"{Decimal(attrs['reserve_in_usd']):,.4f}".rstrip("0").rstrip(".")
+        volume = f"{Decimal(attrs['volume_usd']['h24']):,.4f}".rstrip("0").rstrip(".")
+        markdown, html = render(dataset)
+        for section in (markdown.split("## Watchlist spotlight")[1].split("## Hard rules")[0],
+                        html.split("<h2>Watchlist spotlight</h2>")[1].split("</section>")[0]):
+            for value in ("UBF / SOL", survivor.address, f"Reserve ${reserve}", f"24h volume ${volume}",
+                          f"24h trades {buys + sells:,} ({buys:,} buys, {sells:,} sells)",
+                          f"Unique traders {tx['unique_traders']:,}", "Passed all 9 hard rules"):
+                self.assertIn(value, section)
 
     def test_bundled_snapshot_matches_published_brief(self):
         dataset = load_snapshot(ROOT / "data" / "snapshot")
@@ -310,7 +370,7 @@ class ScoutTests(unittest.TestCase):
                 dropped = render(dataset)[0].split("## Dropped (1)")[1]
                 self.assertIn(verdict.address, dropped)
                 self.assertIn(headline, dropped)
-                self.assertIn(f"Dropped by holder concentration\n{verdict.address} · {headline}",
+                self.assertIn(f"Dropped by holder concentration\n{verdict.address} · {POOL_URL}{verdict.address} · {headline}",
                               build_post(dataset))
 
     def test_honeypot_drops_mature_and_young_candidates(self):
@@ -322,7 +382,7 @@ class ScoutTests(unittest.TestCase):
                                       authority={MINT: account()}, token_info=info)
                     post = build_post(dataset)
                     self.assertIn("0 Watchlist · 0 Pending maturity · 1 Dropped", post)
-                    self.assertIn(f"Dropped by honeypot\n{MINT} · CoinGecko Token Info flags "
+                    self.assertIn(f"Dropped by honeypot\n{MINT} · {POOL_URL}{MINT} · CoinGecko Token Info flags "
                                   "this token as a honeypot (is_honeypot true)", post)
 
     def test_missing_token_info_discloses_unverified_concentration(self):
